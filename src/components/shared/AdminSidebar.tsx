@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   UserCheck,
-  Siren,
   CalendarCheck,
   GitPullRequest,
   Wallet,
@@ -14,17 +13,22 @@ import {
   BellRing,
   MessageSquareWarning,
   BarChart3,
-  ShieldCheck,
+  LogOut,
+  Activity,
+  MessageSquareHeart,
+  TrendingUp,
+  Users,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/lib/auth/AuthContext';
 
 interface SidebarItem {
   title: string;
   href: string;
   icon: React.ElementType;
   badge?: string;
-  badgeVariant?: 'default' | 'destructive' | 'warning';
+  badgeVariant?: 'default' | 'destructive' | 'warning' | 'live' | 'info' | 'payouts' | 'track';
 }
 
 const navItems: SidebarItem[] = [
@@ -34,18 +38,18 @@ const navItems: SidebarItem[] = [
     icon: LayoutDashboard,
   },
   {
+    title: 'Patient Enquiries',
+    href: '/enquiries',
+    icon: MessageSquareHeart,
+    badge: 'Live',
+    badgeVariant: 'live',
+  },
+  {
     title: 'Verification Queue',
     href: '/verification',
     icon: UserCheck,
     badge: 'Review',
     badgeVariant: 'warning',
-  },
-  {
-    title: 'SOS / Dispatch Monitor',
-    href: '/sos',
-    icon: Siren,
-    badge: 'Live',
-    badgeVariant: 'destructive',
   },
   {
     title: 'Appointments',
@@ -56,11 +60,15 @@ const navItems: SidebarItem[] = [
     title: 'Referral Tracking',
     href: '/referrals',
     icon: GitPullRequest,
+    badge: 'Track',
+    badgeVariant: 'track',
   },
   {
     title: 'Wallet & Payments',
     href: '/wallet',
     icon: Wallet,
+    badge: 'Payouts',
+    badgeVariant: 'payouts',
   },
   {
     title: 'Lab Catalog',
@@ -68,8 +76,8 @@ const navItems: SidebarItem[] = [
     icon: TestTube2,
   },
   {
-    title: 'Content & Notifications',
-    href: '/notifications',
+    title: 'Content & Push',
+    href: '/content',
     icon: BellRing,
   },
   {
@@ -84,28 +92,51 @@ const navItems: SidebarItem[] = [
   },
 ];
 
+const salesNavItems: SidebarItem[] = [
+  {
+    title: 'Overview',
+    href: '/sales',
+    icon: TrendingUp,
+  },
+  {
+    title: 'Partners',
+    href: '/sales/partners',
+    icon: Users,
+    badge: 'Directory',
+    badgeVariant: 'info',
+  },
+];
+
 export function AdminSidebar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   return (
-    <aside className="w-64 flex-shrink-0 border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/90 flex flex-col h-screen sticky top-0 z-30 transition-all">
+    <aside className="w-64 flex-shrink-0 border-r border-[rgba(255,255,255,0.08)] bg-[#040706] flex flex-col h-screen sticky top-0 z-30 transition-all select-none">
       {/* Brand Header */}
-      <div className="h-16 flex items-center gap-3 px-6 border-b border-slate-200 dark:border-slate-800">
-        <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-          <ShieldCheck className="h-5 w-5" />
-        </div>
-        <div>
-          <h1 className="font-bold text-base tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-            KnockMedic <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">Admin</span>
-          </h1>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">Control & Operations Panel</p>
-        </div>
+      <div className="h-16 flex items-center justify-between px-5 border-b border-[rgba(255,255,255,0.08)] bg-[#040706]">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="h-9 w-9 rounded-xl bg-[rgba(255,255,255,0.05)] p-1.5 border border-[rgba(255,255,255,0.08)] flex items-center justify-center group-hover:scale-105 transition-transform">
+            <img src="/knockmedic_mark.png" alt="KnockMedic" className="h-6 w-6 object-contain" />
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold text-sm tracking-tight text-white">
+                KnockMedic
+              </span>
+              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[rgba(13,92,83,0.25)] text-[#1A7A6F] font-bold border border-[rgba(13,92,83,0.4)] uppercase tracking-wider">
+                OPS
+              </span>
+            </div>
+            <p className="text-[10px] text-[rgba(255,255,255,0.4)] font-mono">Control Portal</p>
+          </div>
+        </Link>
       </div>
 
       {/* Navigation List */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        <div className="px-3 pb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-          Modules Navigation
+      <div className="flex-1 overflow-y-auto px-2 py-4 space-y-1">
+        <div className="px-3 pb-2 text-xs font-semibold tracking-widest text-[rgba(255,255,255,0.25)] uppercase">
+          OPERATIONAL MODULES
         </div>
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
@@ -116,25 +147,64 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-all group',
+                'flex items-center justify-between px-3 py-2 text-xs font-medium transition-all relative group rounded-r-lg',
                 isActive
-                  ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-semibold shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-200'
+                  ? 'text-white bg-[rgba(13,92,83,0.25)] border-l-2 border-[#0D5C53]'
+                  : 'text-[rgba(255,255,255,0.45)] hover:text-[rgba(255,255,255,0.75)] hover:bg-[rgba(255,255,255,0.05)] border-l-2 border-transparent'
               )}
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <Icon
                   className={cn(
                     'h-4 w-4 transition-colors',
                     isActive
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'
+                      ? 'text-white'
+                      : 'text-[rgba(255,255,255,0.45)] group-hover:text-[rgba(255,255,255,0.75)]'
                   )}
                 />
                 <span>{item.title}</span>
               </div>
               {item.badge && (
-                <Badge variant={item.badgeVariant || 'default'} className="text-[10px] px-1.5 py-0">
+                <Badge variant={item.badgeVariant || 'default'} showDot={item.badgeVariant === 'live'} className="text-[10px] px-2 py-0.5">
+                  {item.badge}
+                </Badge>
+              )}
+            </Link>
+          );
+        })}
+
+        {/* Sales & Field Operations Section */}
+        <div className="pt-4 px-3 pb-2 text-xs font-semibold tracking-widest text-[rgba(255,255,255,0.25)] uppercase">
+          SALES & FIELD OPS
+        </div>
+        {salesNavItems.map((item) => {
+          const isActive = pathname === item.href || (item.href !== '/sales' && pathname.startsWith(item.href));
+          const Icon = item.icon;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'flex items-center justify-between px-3 py-2 text-xs font-medium transition-all relative group rounded-r-lg',
+                isActive
+                  ? 'text-white bg-[rgba(13,92,83,0.25)] border-l-2 border-[#0D5C53]'
+                  : 'text-[rgba(255,255,255,0.45)] hover:text-[rgba(255,255,255,0.75)] hover:bg-[rgba(255,255,255,0.05)] border-l-2 border-transparent'
+              )}
+            >
+              <div className="flex items-center gap-2.5">
+                <Icon
+                  className={cn(
+                    'h-4 w-4 transition-colors',
+                    isActive
+                      ? 'text-white'
+                      : 'text-[rgba(255,255,255,0.45)] group-hover:text-[rgba(255,255,255,0.75)]'
+                  )}
+                />
+                <span>{item.title}</span>
+              </div>
+              {item.badge && (
+                <Badge variant={item.badgeVariant || 'default'} showDot={item.badgeVariant === 'live'} className="text-[10px] px-2 py-0.5">
                   {item.badge}
                 </Badge>
               )}
@@ -143,17 +213,28 @@ export function AdminSidebar() {
         })}
       </div>
 
-      {/* Footer / System Status */}
-      <div className="p-4 border-t border-slate-200 dark:border-slate-800">
-        <div className="rounded-lg p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50 flex items-center justify-between text-xs">
+      {/* Footer System Telemetry & Admin Profile */}
+      <div className="p-3 border-t border-[rgba(255,255,255,0.08)] space-y-2 bg-[#040706]">
+        <div className="rounded-xl p-2.5 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="font-medium text-slate-700 dark:text-slate-300">API Connected</span>
+            <Activity className="h-3.5 w-3.5 text-[#10B981] animate-pulse" />
+            <span className="text-[11px] font-semibold text-white/80">Live Network</span>
           </div>
-          <span className="text-[11px] text-slate-400 font-mono">v1.0</span>
+          <span className="text-[10px] text-[rgba(255,255,255,0.4)] font-mono">v1.0.4</span>
+        </div>
+
+        <div className="flex items-center justify-between pt-1 px-1">
+          <div className="truncate">
+            <p className="text-xs font-bold text-white truncate">{user?.name || 'KnockMedic Admin'}</p>
+            <p className="text-[10px] text-[rgba(255,255,255,0.4)] truncate">{user?.email || 'admin@knockmedic.com'}</p>
+          </div>
+          <button
+            onClick={() => logout()}
+            title="Sign Out of Admin Portal"
+            className="p-1.5 rounded-lg text-[rgba(255,255,255,0.45)] hover:text-[#FF5A36] hover:bg-[rgba(255,90,54,0.15)] transition-colors"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </aside>

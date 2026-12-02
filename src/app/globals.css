@@ -1,57 +1,53 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 160 84% 39%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 173 80% 40%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 160 84% 39%;
-    --radius: 0.75rem;
-  }
+@theme {
+  --color-midnight: #070709;
+  --color-obsidian: #040706;
+  --color-card-bg: #0D1117;
+  --color-teal-primary: #0D5C53;
+  --color-teal-hover: #1A7A6F;
+  --color-accent-sos: #FF5A36;
+  --color-accent-warning: #F59E0B;
+  --color-accent-blue: #0F77FF;
+  --color-accent-emerald: #10B981;
+}
 
-  .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
-    --card: 224 71% 7%;
-    --card-foreground: 210 40% 98%;
-    --popover: 224 71% 7%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 160 84% 39%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 173 80% 40%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 160 84% 39%;
+@layer base {
+  :root, .dark {
+    --background: #070709;
+    --foreground: #ffffff;
+    --card: #0D1117;
+    --card-foreground: #ffffff;
+    --popover: #0D1117;
+    --popover-foreground: #ffffff;
+    --primary: #0D5C53;
+    --primary-foreground: #ffffff;
+    --secondary: rgba(255, 255, 255, 0.05);
+    --secondary-foreground: rgba(255, 255, 255, 0.85);
+    --muted: rgba(255, 255, 255, 0.04);
+    --muted-foreground: rgba(255, 255, 255, 0.5);
+    --accent: #1A7A6F;
+    --accent-foreground: #ffffff;
+    --destructive: #FF5A36;
+    --destructive-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.08);
+    --input: rgba(255, 255, 255, 0.1);
+    --ring: #0D5C53;
+    --radius: 0.875rem;
   }
 }
 
 body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-feature-settings: "rlig" 1, "calt" 1;
+  background-color: #070709;
+  color: #ffffff;
+  font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1;
+  font-variant-numeric: tabular-nums;
   min-height: 100vh;
+}
+
+/* Monospace tabular numbers helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom Scrollbars */
@@ -63,9 +59,45 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.3);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.5);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Subtle Live Pulse for SOS & Telemetry */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.1); }
+}
+
+.animate-live-pulse {
+  animation: live-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Safety net overrides ensuring complete removal of generic slate navy */
+.dark .bg-slate-950,
+.bg-slate-950 {
+  background-color: #070709 !important;
+}
+
+.dark .bg-slate-900,
+.bg-slate-900 {
+  background-color: #0D1117 !important;
+}
+
+.dark .bg-slate-800,
+.bg-slate-800 {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+.dark .border-slate-800,
+.border-slate-800 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .border-slate-700,
+.border-slate-700 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }

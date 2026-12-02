@@ -4,21 +4,23 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
+  'inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C53] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
   {
     variants: {
       variant: {
         default:
-          'bg-emerald-600 text-white shadow hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600',
+          'bg-[#0D5C53] text-white hover:bg-[#1A7A6F] shadow-xs',
         destructive:
-          'bg-rose-600 text-white shadow-sm hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600',
+          'bg-[rgba(255,90,54,0.15)] text-[#FF5A36] border border-[rgba(255,90,54,0.3)] hover:bg-[rgba(255,90,54,0.25)]',
+        danger:
+          'bg-[rgba(255,90,54,0.15)] text-[#FF5A36] border border-[rgba(255,90,54,0.3)] hover:bg-[rgba(255,90,54,0.25)]',
         outline:
-          'border border-slate-300 bg-transparent shadow-sm hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+          'border border-[rgba(255,255,255,0.15)] bg-transparent text-[rgba(255,255,255,0.7)] hover:border-[rgba(13,92,83,0.6)] hover:text-white hover:bg-[rgba(255,255,255,0.03)]',
         secondary:
-          'bg-slate-100 text-slate-900 shadow-sm hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
+          'border border-[rgba(255,255,255,0.15)] bg-[rgba(255,255,255,0.04)] text-[rgba(255,255,255,0.8)] hover:border-[rgba(13,92,83,0.6)] hover:text-white',
         ghost:
-          'hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-slate-100',
-        link: 'text-emerald-600 underline-offset-4 hover:underline dark:text-emerald-400',
+          'text-[rgba(255,255,255,0.7)] hover:bg-[rgba(255,255,255,0.06)] hover:text-white',
+        link: 'text-[#1A7A6F] underline-offset-4 hover:underline hover:text-white',
       },
       size: {
         default: 'h-9 px-4 py-2',
