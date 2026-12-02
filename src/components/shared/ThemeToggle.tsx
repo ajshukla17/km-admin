@@ -1,48 +1,33 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 
+const emptySubscribe = () => () => {};
+
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <Button
-        variant="ghost"
-        size="icon"
-        className="w-9 h-9 opacity-0"
-        aria-hidden="true"
-      >
-        <Sun className="h-4 w-4" />
-      </Button>
-    );
-  }
-
-  const currentTheme = resolvedTheme || theme || 'dark';
-  const isDark = currentTheme === 'dark';
+  const isDark = isMounted && resolvedTheme === 'dark';
 
   return (
     <Button
-      variant="ghost"
+      type="button"
+      variant="outline"
       size="icon"
+      aria-label={isDark ? 'Switch to light studio mode' : 'Switch to dark telemetry mode'}
+      title={isDark ? 'Switch to Light Studio' : 'Switch to Dark Telemetry'}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-      className="text-[rgba(255,255,255,0.6)] hover:text-white hover:bg-[rgba(255,255,255,0.06)] transition-colors h-9 w-9 rounded-xl"
+      className="h-9 w-9 rounded-xl border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-500/35 hover:bg-emerald-50/70 dark:hover:bg-white/[0.08] shadow-xs transition-all cursor-pointer"
     >
-      {isDark ? (
-        <Sun className="h-4 w-4 text-[#F59E0B]" />
-      ) : (
-        <Moon className="h-4 w-4 text-[rgba(255,255,255,0.7)]" />
-      )}
-      <span className="sr-only">Toggle Theme</span>
+      {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
     </Button>
   );
 }

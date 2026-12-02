@@ -342,7 +342,7 @@ export default function WalletPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                    <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                       <tr>
                         <th className="px-6 py-3.5">Provider Name</th>
                         <th className="px-6 py-3.5">Type</th>
@@ -352,12 +352,12 @@ export default function WalletPage() {
                         <th className="px-6 py-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.06] font-medium">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                       {wallets.map((w) => (
-                        <tr key={w.ownerId} className="hover:bg-white/[0.04] transition-colors">
+                        <tr key={w.ownerId} className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors">
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-white">{w.name}</div>
-                            <div className="text-[11px] text-white/50">{w.email || w.phone || ''}</div>
+                            <div className="font-semibold text-slate-900 dark:text-white">{w.name}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-white/50">{w.email || w.phone || ''}</div>
                           </td>
 
                           <td className="px-6 py-4">
@@ -374,11 +374,11 @@ export default function WalletPage() {
                             {formatCurrency(w.pendingBalance)}
                           </td>
 
-                          <td className="px-6 py-4 text-white/70 font-mono text-[11px]">
+                          <td className="px-6 py-4 text-slate-700 dark:text-white/70 font-mono text-[11px]">
                             {w.bankDetails?.accountNumberMasked ? (
                               <span>{w.bankDetails.bankName || 'Bank'} ({w.bankDetails.accountNumberMasked})</span>
                             ) : (
-                              <span className="text-white/40 italic">No bank attached</span>
+                              <span className="text-slate-500 dark:text-white/40 italic">No bank attached</span>
                             )}
                           </td>
 
@@ -390,7 +390,7 @@ export default function WalletPage() {
                                 setSelectedOwnerId(w.ownerId);
                                 setActiveTab('transactions');
                               }}
-                              className="h-7 px-2 text-[11px] gap-1 text-emerald-400 hover:bg-white/[0.06]"
+                              className="h-7 px-2 text-[11px] gap-1 text-emerald-400 hover:bg-slate-100/90 dark:bg-white/[0.06]"
                             >
                               <FileText className="h-3 w-3" /> View Ledger
                             </Button>
@@ -460,7 +460,7 @@ export default function WalletPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                    <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                       <tr>
                         <th className="px-6 py-3.5">Date & Time</th>
                         <th className="px-6 py-3.5">Provider Doctor</th>
@@ -470,19 +470,19 @@ export default function WalletPage() {
                         <th className="px-6 py-3.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.06] font-medium">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                       {transactions.map((tx) => {
                         const isCredit = tx.type === 'referral_credit' || tx.type === 'consultation_fee' || tx.type === 'lab_fee';
                         const doc = typeof tx.doctorId === 'object' ? tx.doctorId : null;
 
                         return (
-                          <tr key={tx._id} className="hover:bg-white/[0.04] transition-colors">
-                            <td className="px-6 py-4 text-white/50">{formatDate(tx.createdAt)}</td>
+                          <tr key={tx._id} className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors">
+                            <td className="px-6 py-4 text-slate-500 dark:text-white/50">{formatDate(tx.createdAt)}</td>
                             <td className="px-6 py-4">
-                              <div className="font-semibold text-white">
+                              <div className="font-semibold text-slate-900 dark:text-white">
                                 {doc?.name || 'Doctor'}
                               </div>
-                              <div className="text-[11px] text-white/50">{doc?.specialization || ''}</div>
+                              <div className="text-[11px] text-slate-500 dark:text-white/50">{doc?.specialization || ''}</div>
                             </td>
                             <td className="px-6 py-4">
                               <Badge variant={isCredit ? 'default' : 'secondary'} className="capitalize text-[10px]">
@@ -492,7 +492,7 @@ export default function WalletPage() {
                             <td className={`px-6 py-4 font-bold text-sm font-mono tabular-nums ${isCredit ? 'text-emerald-400' : 'text-[#FF5A36]'}`}>
                               {isCredit ? '+' : '-'}{formatCurrency(tx.amount)}
                             </td>
-                            <td className="px-6 py-4 text-white/70">{tx.note || tx.referenceModel || 'N/A'}</td>
+                            <td className="px-6 py-4 text-slate-700 dark:text-white/70">{tx.note || tx.referenceModel || 'N/A'}</td>
                             <td className="px-6 py-4">
                               <Badge variant={tx.status === 'settled' ? 'default' : tx.status === 'reversed' ? 'destructive' : 'warning'} className="capitalize text-[10px]">
                                 {tx.status}
@@ -530,14 +530,14 @@ export default function WalletPage() {
                     setPayoutStatusFilter(e.target.value);
                     setPayoutsPage(1);
                   }}
-                  className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:border-[#0D5C53] focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:border-[#0D5C53] focus:outline-none"
                 >
-                  <option value="all" className="bg-[#0D1117] text-white">All Payout Statuses</option>
-                  <option value="requested" className="bg-[#0D1117] text-white">Requested (Pending)</option>
-                  <option value="processing" className="bg-[#0D1117] text-white">Processing</option>
-                  <option value="credited" className="bg-[#0D1117] text-white">Credited (Approved)</option>
-                  <option value="rejected" className="bg-[#0D1117] text-white">Rejected</option>
-                  <option value="failed" className="bg-[#0D1117] text-white">Failed</option>
+                  <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">All Payout Statuses</option>
+                  <option value="requested" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Requested (Pending)</option>
+                  <option value="processing" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Processing</option>
+                  <option value="credited" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Credited (Approved)</option>
+                  <option value="rejected" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Rejected</option>
+                  <option value="failed" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Failed</option>
                 </select>
               </div>
             </CardHeader>
@@ -554,7 +554,7 @@ export default function WalletPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                    <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                       <tr>
                         <th className="px-6 py-3.5">Provider Owner</th>
                         <th className="px-6 py-3.5">Role</th>
@@ -566,12 +566,12 @@ export default function WalletPage() {
                         <th className="px-6 py-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.06] font-medium">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                       {payouts.map((p) => (
-                        <tr key={p._id} className="hover:bg-white/[0.04] transition-colors">
+                        <tr key={p._id} className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors">
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-white">{p.ownerName || 'Provider'}</div>
-                            <div className="text-[11px] text-white/50">{p.userId?.email || p.userId?.phone || ''}</div>
+                            <div className="font-semibold text-slate-900 dark:text-white">{p.ownerName || 'Provider'}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-white/50">{p.userId?.email || p.userId?.phone || ''}</div>
                           </td>
 
                           <td className="px-6 py-4">
@@ -584,17 +584,17 @@ export default function WalletPage() {
                             {formatCurrency(p.amount)}
                           </td>
 
-                          <td className="px-6 py-4 font-bold text-white font-mono tabular-nums">
+                          <td className="px-6 py-4 font-bold text-slate-900 dark:text-white font-mono tabular-nums">
                             {formatCurrency(p.totalLifetimeRevenue || 0)}
                           </td>
 
                           <td className="px-6 py-4">
                             <div>
-                              <p className="font-medium text-white flex items-center gap-1.5">
-                                <CreditCard className="h-3.5 w-3.5 text-white/40" />
+                              <p className="font-medium text-slate-900 dark:text-white flex items-center gap-1.5">
+                                <CreditCard className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                                 {p.bank?.bankName || 'Bank'} ({p.bank?.accountNumberMasked || '••••'})
                               </p>
-                              <p className="text-[10px] text-white/40 font-mono mt-0.5">
+                              <p className="text-[10px] text-slate-500 dark:text-white/40 font-mono mt-0.5">
                                 Holder: {p.bank?.accountHolderName || 'N/A'} • IFSC: {p.bank?.ifsc || 'N/A'}
                               </p>
                             </div>
@@ -655,18 +655,18 @@ export default function WalletPage() {
       {/* UNMASKED BANK DETAILS & FINANCIAL SUMMARY MODAL */}
       {isDetailModalOpen && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-5 text-xs text-white animate-in fade-in-80 duration-150">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white animate-in fade-in-80 duration-150">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Landmark className="h-4 w-4 text-emerald-400" />
                   Payout Processing & Unmasked Credentials
                 </h3>
-                <p className="text-[11px] text-white/50 mt-0.5">
-                  Provider: <span className="font-semibold text-white">{selectedPayout.ownerName}</span> ({selectedPayout.ownerType.toUpperCase()})
+                <p className="text-[11px] text-slate-500 dark:text-white/50 mt-0.5">
+                  Provider: <span className="font-semibold text-slate-900 dark:text-white">{selectedPayout.ownerName}</span> ({selectedPayout.ownerType.toUpperCase()})
                 </p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setIsDetailModalOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsDetailModalOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
@@ -680,29 +680,29 @@ export default function WalletPage() {
               <div className="space-y-5">
                 {/* Financial Context Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                    <p className="text-[10px] text-white/40 uppercase font-semibold">Payout Request</p>
+                  <div className="p-3 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08]">
+                    <p className="text-[10px] text-slate-500 dark:text-white/40 uppercase font-semibold">Payout Request</p>
                     <p className="text-sm font-bold text-emerald-400 font-mono tabular-nums mt-1">
                       {formatCurrency(selectedPayoutDetail.amount)}
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                    <p className="text-[10px] text-white/40 uppercase font-semibold">Lifetime Revenue</p>
-                    <p className="text-sm font-bold text-white font-mono tabular-nums mt-1">
+                  <div className="p-3 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08]">
+                    <p className="text-[10px] text-slate-500 dark:text-white/40 uppercase font-semibold">Lifetime Revenue</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white font-mono tabular-nums mt-1">
                       {formatCurrency(selectedPayoutDetail.totalLifetimeRevenue || 0)}
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                    <p className="text-[10px] text-white/40 uppercase font-semibold font-mono">Paid Out To Date</p>
-                    <p className="text-sm font-bold text-white/70 font-mono tabular-nums mt-1">
+                  <div className="p-3 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08]">
+                    <p className="text-[10px] text-slate-500 dark:text-white/40 uppercase font-semibold font-mono">Paid Out To Date</p>
+                    <p className="text-sm font-bold text-slate-700 dark:text-white/70 font-mono tabular-nums mt-1">
                       {formatCurrency(selectedPayoutDetail.totalPaidOut)}
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                    <p className="text-[10px] text-white/40 uppercase font-semibold font-mono">Current Balance</p>
+                  <div className="p-3 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08]">
+                    <p className="text-[10px] text-slate-500 dark:text-white/40 uppercase font-semibold font-mono">Current Balance</p>
                     <p className="text-sm font-bold text-amber-400 font-mono tabular-nums mt-1">
                       {formatCurrency(selectedPayoutDetail.availableBalance)}
                     </p>
@@ -710,8 +710,8 @@ export default function WalletPage() {
                 </div>
 
                 {/* Unmasked Bank Credentials Card */}
-                <div className="p-4 rounded-xl bg-[#040706] border border-white/[0.08] space-y-3.5 text-white">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
+                <div className="p-4 rounded-xl bg-slate-50/90 dark:bg-[#070B0D] border border-slate-200/85 dark:border-white/[0.08] space-y-3.5 text-slate-900 dark:text-white">
+                  <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-2">
                     <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-xs">
                       <ShieldCheck className="h-4 w-4" /> Unmasked Bank Credentials
                     </span>
@@ -723,16 +723,16 @@ export default function WalletPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Account Number */}
                     <div>
-                      <p className="text-[10px] text-white/40 font-semibold uppercase">Bank Account Number</p>
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-semibold uppercase">Bank Account Number</p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="font-mono text-sm font-bold text-white tracking-wider">
+                        <span className="font-mono text-sm font-bold text-slate-900 dark:text-white tracking-wider">
                           {selectedPayoutDetail.fullBankDetails.accountNumber}
                         </span>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => handleCopyText(selectedPayoutDetail.fullBankDetails.accountNumber, 'accountNumber')}
-                          className="h-6 px-2 text-[10px] text-white/70 hover:text-white hover:bg-white/[0.08] gap-1"
+                          className="h-6 px-2 text-[10px] text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] gap-1"
                         >
                           {copiedField === 'accountNumber' ? (
                             <>
@@ -749,16 +749,16 @@ export default function WalletPage() {
 
                     {/* IFSC Code */}
                     <div>
-                      <p className="text-[10px] text-white/40 font-semibold uppercase">IFSC Code</p>
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-semibold uppercase">IFSC Code</p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="font-mono text-sm font-bold text-white tracking-wider uppercase">
+                        <span className="font-mono text-sm font-bold text-slate-900 dark:text-white tracking-wider uppercase">
                           {selectedPayoutDetail.fullBankDetails.ifscCode}
                         </span>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => handleCopyText(selectedPayoutDetail.fullBankDetails.ifscCode, 'ifscCode')}
-                          className="h-6 px-2 text-[10px] text-white/70 hover:text-white hover:bg-white/[0.08] gap-1"
+                          className="h-6 px-2 text-[10px] text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] gap-1"
                         >
                           {copiedField === 'ifscCode' ? (
                             <>
@@ -775,24 +775,24 @@ export default function WalletPage() {
 
                     {/* Account Holder Name */}
                     <div>
-                      <p className="text-[10px] text-white/40 font-semibold uppercase">Account Holder Name</p>
-                      <p className="font-semibold text-white mt-1">
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-semibold uppercase">Account Holder Name</p>
+                      <p className="font-semibold text-slate-900 dark:text-white mt-1">
                         {selectedPayoutDetail.fullBankDetails.accountHolderName}
                       </p>
                     </div>
 
                     {/* Bank Name */}
                     <div>
-                      <p className="text-[10px] text-white/40 font-semibold uppercase">Bank Name & Branch</p>
-                      <p className="font-semibold text-white mt-1">
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-semibold uppercase">Bank Name & Branch</p>
+                      <p className="font-semibold text-slate-900 dark:text-white mt-1">
                         {selectedPayoutDetail.fullBankDetails.bankName}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-white/[0.08]">
-                  <span className="text-[10px] text-white/40">
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
+                  <span className="text-[10px] text-slate-500 dark:text-white/40">
                     Process external bank transfer manually before marking credited.
                   </span>
 
@@ -829,34 +829,34 @@ export default function WalletPage() {
       {/* Approve Payout Confirmation Modal */}
       {isApproveOpen && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4" />
                 Approve Payout Request
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsApproveOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsApproveOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             <div className="space-y-3">
-              <p className="text-white/70">
+              <p className="text-slate-700 dark:text-white/70">
                 Are you sure you want to mark this payout request for{' '}
-                <strong className="text-white">{selectedPayout.ownerName}</strong> as{' '}
+                <strong className="text-slate-900 dark:text-white">{selectedPayout.ownerName}</strong> as{' '}
                 <strong className="text-emerald-400">Credited</strong>?
               </p>
 
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-1">
                 <div className="flex justify-between font-medium">
-                  <span className="text-white/50">Requested Amount:</span>
+                  <span className="text-slate-500 dark:text-white/50">Requested Amount:</span>
                   <span className="font-bold text-emerald-400 font-mono tabular-nums">
                     {formatCurrency(selectedPayout.amount)}
                   </span>
                 </div>
                 <div className="flex justify-between font-medium">
-                  <span className="text-white/50">Bank Account:</span>
-                  <span className="font-mono text-white/80">
+                  <span className="text-slate-500 dark:text-white/50">Bank Account:</span>
+                  <span className="font-mono text-slate-700 dark:text-white/80">
                     {selectedPayout.bank?.bankName} ({selectedPayout.bank?.accountNumberMasked || '••••'})
                   </span>
                 </div>
@@ -869,7 +869,7 @@ export default function WalletPage() {
 
             {actionError && <div className="text-[#FF5A36] text-xs font-medium">{actionError}</div>}
 
-            <div className="flex items-center justify-end gap-2 border-t border-white/[0.08] pt-3">
+            <div className="flex items-center justify-end gap-2 border-t border-slate-200/85 dark:border-white/[0.08] pt-3">
               <Button variant="outline" size="sm" onClick={() => setIsApproveOpen(false)} className="h-8 text-xs">
                 Cancel
               </Button>
@@ -889,38 +889,38 @@ export default function WalletPage() {
       {/* Reject Payout Confirmation Modal */}
       {isRejectOpen && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#FF5A36] flex items-center gap-2">
                 <Ban className="h-4 w-4" />
                 Reject Payout Request
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsRejectOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsRejectOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             <div className="space-y-3">
-              <p className="text-white/70">
+              <p className="text-slate-700 dark:text-white/70">
                 Rejecting withdrawal request of{' '}
-                <strong className="text-white">{formatCurrency(selectedPayout.amount)}</strong> for{' '}
-                <strong className="text-white">{selectedPayout.ownerName}</strong>.
+                <strong className="text-slate-900 dark:text-white">{formatCurrency(selectedPayout.amount)}</strong> for{' '}
+                <strong className="text-slate-900 dark:text-white">{selectedPayout.ownerName}</strong>.
               </p>
 
               <div className="space-y-1">
-                <label className="font-medium text-white/70">Reason for Rejection:</label>
+                <label className="font-medium text-slate-700 dark:text-white/70">Reason for Rejection:</label>
                 <textarea
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="Enter rejection reason to notify provider..."
-                  className="w-full h-20 p-2.5 rounded-lg border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30 text-xs focus:border-[#0D5C53] focus:outline-none"
+                  className="w-full h-20 p-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30 text-xs focus:border-[#0D5C53] focus:outline-none"
                 />
               </div>
             </div>
 
             {actionError && <div className="text-[#FF5A36] text-xs font-medium">{actionError}</div>}
 
-            <div className="flex items-center justify-end gap-2 border-t border-white/[0.08] pt-3">
+            <div className="flex items-center justify-end gap-2 border-t border-slate-200/85 dark:border-white/[0.08] pt-3">
               <Button variant="outline" size="sm" onClick={() => setIsRejectOpen(false)} className="h-8 text-xs">
                 Cancel
               </Button>

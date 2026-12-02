@@ -1,65 +1,82 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
-  UserCheck,
-  CalendarCheck,
-  GitPullRequest,
+  ShieldCheck,
+  Calendar,
   Wallet,
-  TestTube2,
-  BellRing,
-  MessageSquareWarning,
+  FlaskConical,
+  Bell,
+  MessageSquare,
   BarChart3,
-  LogOut,
-  Activity,
-  MessageSquareHeart,
-  TrendingUp,
+  Briefcase,
   Users,
+  Ticket,
+  LogOut,
+  X,
+  GitBranch,
+  Headset,
+  ChevronRight,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth/AuthContext';
 
-interface SidebarItem {
+export interface SidebarItem {
   title: string;
   href: string;
   icon: React.ElementType;
   badge?: string;
-  badgeVariant?: 'default' | 'destructive' | 'warning' | 'live' | 'info' | 'payouts' | 'track';
+  badgeVariant?:
+    | 'default'
+    | 'destructive'
+    | 'warning'
+    | 'live'
+    | 'info'
+    | 'payouts'
+    | 'track';
 }
 
-const navItems: SidebarItem[] = [
+export const navItems: SidebarItem[] = [
   {
     title: 'Dashboard Overview',
     href: '/',
     icon: LayoutDashboard,
   },
   {
+    title: 'Events & Cashfree',
+    href: '/events',
+    icon: Ticket,
+    badge: 'Cashfree',
+    badgeVariant: 'live',
+  },
+  {
     title: 'Patient Enquiries',
     href: '/enquiries',
-    icon: MessageSquareHeart,
+    icon: Headset,
     badge: 'Live',
     badgeVariant: 'live',
   },
   {
     title: 'Verification Queue',
     href: '/verification',
-    icon: UserCheck,
+    icon: ShieldCheck,
     badge: 'Review',
     badgeVariant: 'warning',
   },
   {
     title: 'Appointments',
     href: '/appointments',
-    icon: CalendarCheck,
+    icon: Calendar,
   },
   {
     title: 'Referral Tracking',
     href: '/referrals',
-    icon: GitPullRequest,
+    icon: GitBranch,
     badge: 'Track',
     badgeVariant: 'track',
   },
@@ -73,17 +90,17 @@ const navItems: SidebarItem[] = [
   {
     title: 'Lab Catalog',
     href: '/lab-catalog',
-    icon: TestTube2,
+    icon: FlaskConical,
   },
   {
     title: 'Content & Push',
     href: '/content',
-    icon: BellRing,
+    icon: Bell,
   },
   {
     title: 'Reviews Moderation',
     href: '/reviews',
-    icon: MessageSquareWarning,
+    icon: MessageSquare,
   },
   {
     title: 'Analytics & Export',
@@ -92,14 +109,14 @@ const navItems: SidebarItem[] = [
   },
 ];
 
-const salesNavItems: SidebarItem[] = [
+export const salesNavItems: SidebarItem[] = [
   {
-    title: 'Overview',
+    title: 'Sales Overview',
     href: '/sales',
-    icon: TrendingUp,
+    icon: Briefcase,
   },
   {
-    title: 'Partners',
+    title: 'Field Partners',
     href: '/sales/partners',
     icon: Users,
     badge: 'Directory',
@@ -107,136 +124,214 @@ const salesNavItems: SidebarItem[] = [
   },
 ];
 
+interface NavLinksProps {
+  items: SidebarItem[];
+  pathname: string;
+  matchSubroutes?: boolean;
+  onItemClick?: () => void;
+}
+
+function NavLinks({ items, pathname, matchSubroutes = false, onItemClick }: NavLinksProps) {
+  return (
+    <div className="space-y-1">
+      {items.map((item) => {
+        const Icon = item.icon;
+        const isActive =
+          pathname === item.href ||
+          (matchSubroutes && item.href !== '/sales' && pathname.startsWith(item.href)) ||
+          (item.href !== '/' && !matchSubroutes && pathname.startsWith(item.href));
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onItemClick}
+            className={cn(
+              'group relative flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150',
+              isActive
+                ? 'bg-gradient-to-r from-[#0D5C53]/12 via-emerald-500/8 to-transparent text-[#0D5C53] dark:text-emerald-300 font-semibold border border-[#0D5C53]/18 dark:border-emerald-500/25 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/90 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white border border-transparent'
+            )}
+          >
+            {isActive && (
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-gradient-to-b from-[#0D5C53] to-[#10B981]"
+              />
+            )}
+            <span className="flex items-center gap-2.5 min-w-0">
+              <span
+                className={cn(
+                  'flex h-7 w-7 items-center justify-center rounded-lg transition-colors shrink-0',
+                  isActive
+                    ? 'bg-white dark:bg-emerald-500/15 text-[#0D5C53] dark:text-emerald-300 shadow-xs'
+                    : 'bg-slate-100/80 dark:bg-white/[0.04] text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white'
+                )}
+              >
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="truncate">{item.title}</span>
+            </span>
+            {item.badge ? (
+              <Badge
+                variant={item.badgeVariant || 'default'}
+                showDot={item.badgeVariant === 'live'}
+                className="text-[10px] px-2 py-0.5 shrink-0"
+              >
+                {item.badge}
+              </Badge>
+            ) : (
+              isActive && <ChevronRight className="h-3.5 w-3.5 text-[#0D5C53]/70 shrink-0" />
+            )}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
 export function AdminSidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const [logoError, setLogoError] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  return (
-    <aside className="w-64 flex-shrink-0 border-r border-[rgba(255,255,255,0.08)] bg-[#040706] flex flex-col h-screen sticky top-0 z-30 transition-all select-none">
+  useEffect(() => {
+    const handleOpenDrawer = () => setMobileOpen((prev) => !prev);
+    window.addEventListener('km-toggle-mobile-nav', handleOpenDrawer);
+    return () => window.removeEventListener('km-toggle-mobile-nav', handleOpenDrawer);
+  }, []);
+
+  const renderSidebarBody = (onItemClick?: () => void) => (
+    <>
       {/* Brand Header */}
-      <div className="h-16 flex items-center justify-between px-5 border-b border-[rgba(255,255,255,0.08)] bg-[#040706]">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="h-9 w-9 rounded-xl bg-[rgba(255,255,255,0.05)] p-1.5 border border-[rgba(255,255,255,0.08)] flex items-center justify-center group-hover:scale-105 transition-transform">
-            <img src="/knockmedic_mark.png" alt="KnockMedic" className="h-6 w-6 object-contain" />
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold text-sm tracking-tight text-white">
+      <div className="h-16 px-4 border-b border-slate-200/80 dark:border-white/8 flex items-center justify-between gap-2 shrink-0">
+        <Link
+          href="/"
+          onClick={onItemClick}
+          className="flex items-center gap-2.5 min-w-0 focus:outline-none"
+        >
+          {!logoError ? (
+            <Image
+              src="/knockmedic_logo.png"
+              alt="KnockMedic"
+              width={138}
+              height={34}
+              priority
+              onError={() => setLogoError(true)}
+              className="h-8 w-auto object-contain dark:brightness-110"
+            />
+          ) : (
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0D5C53] to-[#10B981] text-white font-bold flex items-center justify-center text-sm">
+                K
+              </div>
+              <span className="font-bold text-slate-900 dark:text-white tracking-tight">
                 KnockMedic
               </span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[rgba(13,92,83,0.25)] text-[#1A7A6F] font-bold border border-[rgba(13,92,83,0.4)] uppercase tracking-wider">
-                OPS
-              </span>
             </div>
-            <p className="text-[10px] text-[rgba(255,255,255,0.4)] font-mono">Control Portal</p>
-          </div>
+          )}
         </Link>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-[10px] font-bold uppercase tracking-wider text-[#0D5C53] dark:text-emerald-300">
+            Studio
+          </span>
+          {onItemClick && (
+            <button
+              type="button"
+              onClick={onItemClick}
+              aria-label="Close navigation menu"
+              className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Navigation List */}
-      <div className="flex-1 overflow-y-auto px-2 py-4 space-y-1">
-        <div className="px-3 pb-2 text-xs font-semibold tracking-widest text-[rgba(255,255,255,0.25)] uppercase">
-          OPERATIONAL MODULES
+      {/* Scrollable Navigation Sections */}
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+        <div>
+          <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+            Operational Modules
+          </p>
+          <NavLinks items={navItems} pathname={pathname} onItemClick={onItemClick} />
         </div>
-        {navItems.map((item) => {
-          const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
-          const Icon = item.icon;
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'flex items-center justify-between px-3 py-2 text-xs font-medium transition-all relative group rounded-r-lg',
-                isActive
-                  ? 'text-white bg-[rgba(13,92,83,0.25)] border-l-2 border-[#0D5C53]'
-                  : 'text-[rgba(255,255,255,0.45)] hover:text-[rgba(255,255,255,0.75)] hover:bg-[rgba(255,255,255,0.05)] border-l-2 border-transparent'
-              )}
-            >
-              <div className="flex items-center gap-2.5">
-                <Icon
-                  className={cn(
-                    'h-4 w-4 transition-colors',
-                    isActive
-                      ? 'text-white'
-                      : 'text-[rgba(255,255,255,0.45)] group-hover:text-[rgba(255,255,255,0.75)]'
-                  )}
-                />
-                <span>{item.title}</span>
-              </div>
-              {item.badge && (
-                <Badge variant={item.badgeVariant || 'default'} showDot={item.badgeVariant === 'live'} className="text-[10px] px-2 py-0.5">
-                  {item.badge}
-                </Badge>
-              )}
-            </Link>
-          );
-        })}
-
-        {/* Sales & Field Operations Section */}
-        <div className="pt-4 px-3 pb-2 text-xs font-semibold tracking-widest text-[rgba(255,255,255,0.25)] uppercase">
-          SALES & FIELD OPS
+        <div>
+          <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+            Sales &amp; Field Ops
+          </p>
+          <NavLinks
+            items={salesNavItems}
+            pathname={pathname}
+            matchSubroutes
+            onItemClick={onItemClick}
+          />
         </div>
-        {salesNavItems.map((item) => {
-          const isActive = pathname === item.href || (item.href !== '/sales' && pathname.startsWith(item.href));
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'flex items-center justify-between px-3 py-2 text-xs font-medium transition-all relative group rounded-r-lg',
-                isActive
-                  ? 'text-white bg-[rgba(13,92,83,0.25)] border-l-2 border-[#0D5C53]'
-                  : 'text-[rgba(255,255,255,0.45)] hover:text-[rgba(255,255,255,0.75)] hover:bg-[rgba(255,255,255,0.05)] border-l-2 border-transparent'
-              )}
-            >
-              <div className="flex items-center gap-2.5">
-                <Icon
-                  className={cn(
-                    'h-4 w-4 transition-colors',
-                    isActive
-                      ? 'text-white'
-                      : 'text-[rgba(255,255,255,0.45)] group-hover:text-[rgba(255,255,255,0.75)]'
-                  )}
-                />
-                <span>{item.title}</span>
-              </div>
-              {item.badge && (
-                <Badge variant={item.badgeVariant || 'default'} showDot={item.badgeVariant === 'live'} className="text-[10px] px-2 py-0.5">
-                  {item.badge}
-                </Badge>
-              )}
-            </Link>
-          );
-        })}
       </div>
 
-      {/* Footer System Telemetry & Admin Profile */}
-      <div className="p-3 border-t border-[rgba(255,255,255,0.08)] space-y-2 bg-[#040706]">
-        <div className="rounded-xl p-2.5 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2">
-            <Activity className="h-3.5 w-3.5 text-[#10B981] animate-pulse" />
-            <span className="text-[11px] font-semibold text-white/80">Live Network</span>
-          </div>
-          <span className="text-[10px] text-[rgba(255,255,255,0.4)] font-mono">v1.0.4</span>
+      {/* Footer Status & Admin Session Card */}
+      <div className="p-3 border-t border-slate-200/80 dark:border-white/8 space-y-2.5 bg-slate-50/70 dark:bg-white/[0.02] shrink-0">
+        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/8 shadow-xs">
+          <span className="flex items-center gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            Live Network
+          </span>
+          <span className="font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+            v2.4
+          </span>
         </div>
 
-        <div className="flex items-center justify-between pt-1 px-1">
-          <div className="truncate">
-            <p className="text-xs font-bold text-white truncate">{user?.name || 'KnockMedic Admin'}</p>
-            <p className="text-[10px] text-[rgba(255,255,255,0.4)] truncate">{user?.email || 'admin@knockmedic.com'}</p>
+        <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/8 shadow-xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0D5C53] to-[#10B981] text-white font-bold text-xs flex items-center justify-center shrink-0">
+              {user?.name?.charAt(0)?.toUpperCase() || 'A'}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                {user?.name || 'KnockMedic Admin'}
+              </p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                {user?.email || 'admin@knockmedic.com'}
+              </p>
+            </div>
           </div>
+
           <button
+            type="button"
             onClick={() => logout()}
-            title="Sign Out of Admin Portal"
-            className="p-1.5 rounded-lg text-[rgba(255,255,255,0.45)] hover:text-[#FF5A36] hover:bg-[rgba(255,90,54,0.15)] transition-colors"
+            title="Sign out"
+            aria-label="Sign out of Admin Studio"
+            className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors shrink-0 cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
           </button>
         </div>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Permanent Glass Rail */}
+      <aside className="hidden lg:flex w-[264px] shrink-0 border-r border-slate-200/85 dark:border-white/10 bg-white/92 dark:bg-[#0B1012]/95 backdrop-blur-xl flex-col h-screen sticky top-0 z-30 select-none shadow-[4px_0_24px_-16px_rgba(15,23,42,0.08)]">
+        {renderSidebarBody()}
+      </aside>
+
+      {/* Mobile Slide-Over Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex">
+          <div
+            className="fixed inset-0 bg-slate-900/35 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+          />
+          <aside className="relative z-10 w-[276px] max-w-[85vw] bg-white dark:bg-[#0B1012] border-r border-slate-200 dark:border-white/10 flex flex-col h-full shadow-2xl">
+            {renderSidebarBody(() => setMobileOpen(false))}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }

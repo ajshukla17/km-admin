@@ -325,10 +325,10 @@ export default function ContentPage() {
                   {/* Notification Body */}
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <label className="text-xs font-semibold text-white/70">
+                      <label className="text-xs font-semibold text-slate-700 dark:text-white/70">
                         Notification Body Message *
                       </label>
-                      <span className="text-[10px] text-white/40 font-mono">
+                      <span className="text-[10px] text-slate-500 dark:text-white/40 font-mono">
                         {notifBody.length}/240
                       </span>
                     </div>
@@ -338,26 +338,26 @@ export default function ContentPage() {
                       placeholder="Book your appointment today with top verified specialists at zero booking fee..."
                       value={notifBody}
                       onChange={(e) => setNotifBody(e.target.value)}
-                      className="w-full rounded-lg border border-white/10 bg-white/[0.04] p-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#0D5C53]"
+                      className="w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] p-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30 focus:outline-none focus:border-[#0D5C53]"
                       required
                     />
                   </div>
 
                   {/* Target Audience */}
                   <div>
-                    <label className="block text-xs font-semibold text-white/70 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-white/70 mb-1">
                       Target Audience
                     </label>
                     <select
                       value={notifTarget}
                       onChange={(e) => setNotifTarget(e.target.value)}
-                      className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                      className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
                     >
-                      <option value="all" className="bg-[#0D1117] text-white">All Active App Devices (Broadcast)</option>
-                      <option value="patients" disabled className="bg-[#0D1117] text-white/40">
+                      <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">All Active App Devices (Broadcast)</option>
+                      <option value="patients" disabled className="bg-white dark:bg-[#0E1518] text-slate-500 dark:text-white/40">
                         Patients Segment (Coming Soon)
                       </option>
-                      <option value="doctors" disabled className="bg-[#0D1117] text-white/40">
+                      <option value="doctors" disabled className="bg-white dark:bg-[#0E1518] text-slate-500 dark:text-white/40">
                         Doctors Segment (Coming Soon)
                       </option>
                     </select>
@@ -445,7 +445,7 @@ export default function ContentPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                    <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                       <tr>
                         <th className="px-6 py-3.5">Notification Details</th>
                         <th className="px-6 py-3.5">Target</th>
@@ -454,12 +454,12 @@ export default function ContentPage() {
                         <th className="px-6 py-3.5">Date & Time</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.06] font-medium">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                       {history.map((log) => (
-                        <tr key={log._id} className="hover:bg-white/[0.04] transition-colors">
+                        <tr key={log._id} className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors">
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-white">{log.title}</div>
-                            <div className="text-[11px] text-white/50 truncate max-w-sm">{log.body}</div>
+                            <div className="font-semibold text-slate-900 dark:text-white">{log.title}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-white/50 truncate max-w-sm">{log.body}</div>
                           </td>
                           <td className="px-6 py-4">
                             <Badge variant="outline" className="capitalize text-[10px]">
@@ -475,15 +475,15 @@ export default function ContentPage() {
                                 {log.failedCount} failed
                               </div>
                             ) : (
-                              <div className="text-[10px] text-white/40 font-mono">
+                              <div className="text-[10px] text-slate-500 dark:text-white/40 font-mono">
                                 0 failures
                               </div>
                             )}
                           </td>
-                          <td className="px-6 py-4 text-white/70">
+                          <td className="px-6 py-4 text-slate-700 dark:text-white/70">
                             {log.sentByName || log.sentBy?.name || 'Admin'}
                           </td>
-                          <td className="px-6 py-4 text-white/50">{formatDate(log.createdAt)}</td>
+                          <td className="px-6 py-4 text-slate-500 dark:text-white/50">{formatDate(log.createdAt)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -530,7 +530,7 @@ export default function ContentPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                    <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                       <tr>
                         <th className="px-6 py-3.5">Thumbnail</th>
                         <th className="px-6 py-3.5">Banner Title & Target Link</th>
@@ -539,15 +539,15 @@ export default function ContentPage() {
                         <th className="px-6 py-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.06] font-medium">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                       {banners.map((b) => (
-                        <tr key={b._id} className="hover:bg-white/[0.04] transition-colors">
+                        <tr key={b._id} className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors">
                           {/* Thumbnail */}
                           <td className="px-6 py-4">
                             <img
                               src={b.imageUrl}
                               alt={b.title}
-                              className="h-12 w-24 object-cover rounded-lg border border-white/10 shadow-xs"
+                              className="h-12 w-24 object-cover rounded-lg border border-slate-200 dark:border-white/10 shadow-xs"
                               onError={(e) => {
                                 (e.target as HTMLImageElement).src =
                                    'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=300';
@@ -557,15 +557,15 @@ export default function ContentPage() {
 
                           {/* Title & Link */}
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-white">{b.title}</div>
-                            <div className="text-[11px] text-white/50 flex items-center gap-1 mt-0.5">
-                              <ExternalLink className="h-3 w-3 text-white/40" />
+                            <div className="font-semibold text-slate-900 dark:text-white">{b.title}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-white/50 flex items-center gap-1 mt-0.5">
+                              <ExternalLink className="h-3 w-3 text-slate-500 dark:text-white/40" />
                               {b.targetUrl || 'No deep-link'}
                             </div>
                           </td>
 
                           {/* Order Priority */}
-                          <td className="px-6 py-4 font-bold text-white">{b.order || 0}</td>
+                          <td className="px-6 py-4 font-bold text-slate-900 dark:text-white">{b.order || 0}</td>
 
                           {/* Optimistic Active Toggle */}
                           <td className="px-6 py-4">
@@ -619,25 +619,25 @@ export default function ContentPage() {
       {/* Confirm Send Notification Modal */}
       {isConfirmSendOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 text-amber-400" />
                 Confirm Push Notification Broadcast
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsConfirmSendOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white hover:bg-white/[0.06]">
+              <Button variant="ghost" size="sm" onClick={() => setIsConfirmSendOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100/90 dark:bg-white/[0.06]">
                 ✕
               </Button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[rgba(245,158,11,0.1)] border border-[rgba(245,158,11,0.25)] text-amber-400 space-y-2">
+            <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-[rgba(245,158,11,0.25)] text-amber-400 space-y-2">
               <p className="font-semibold">Broadcast Warning</p>
               <p className="text-[11px] text-amber-300/80">
                 You are about to send a live push notification to <strong>ALL registered app devices</strong>:
               </p>
-              <div className="bg-white/[0.04] p-2.5 rounded-lg border border-white/[0.08] mt-1 font-sans">
-                <p className="font-bold text-white">{notifTitle}</p>
-                <p className="text-white/60 text-[11px] mt-0.5">{notifBody}</p>
+              <div className="bg-slate-50/85 dark:bg-white/[0.04] p-2.5 rounded-lg border border-slate-200/85 dark:border-white/[0.08] mt-1 font-sans">
+                <p className="font-bold text-slate-900 dark:text-white">{notifTitle}</p>
+                <p className="text-slate-600 dark:text-white/60 text-[11px] mt-0.5">{notifBody}</p>
               </div>
             </div>
 
@@ -656,74 +656,74 @@ export default function ContentPage() {
       {/* Add / Edit Banner Modal Dialog */}
       {isAddEditBannerOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white animate-in zoom-in-95 duration-150 my-8">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white animate-in zoom-in-95 duration-150 my-8">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <ImageIcon className="h-4 w-4 text-[#10B981]" />
                 {bannerIsEditing ? 'Edit Banner' : 'Add New Home Banner'}
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsAddEditBannerOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white hover:bg-white/[0.06]">
+              <Button variant="ghost" size="sm" onClick={() => setIsAddEditBannerOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100/90 dark:bg-white/[0.06]">
                 ✕
               </Button>
             </div>
 
             {bannerActionError && (
-              <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
+              <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
                 {bannerActionError}
               </div>
             )}
 
             <form onSubmit={handleSubmitBannerForm} className="space-y-4">
               <div>
-                <label className="block text-white/60 font-semibold mb-1">Banner Label / Title *</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Banner Label / Title *</label>
                 <Input
                   type="text"
                   placeholder="e.g. 20% Off Full Body Health Package"
                   value={bannerTitle}
                   onChange={(e) => setBannerTitle(e.target.value)}
-                  className="h-9 text-xs border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30"
+                  className="h-9 text-xs border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-white/60 font-semibold mb-1">Image URL *</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Image URL *</label>
                 <Input
                   type="url"
                   placeholder="https://images.unsplash.com/..."
                   value={bannerImageUrl}
                   onChange={(e) => setBannerImageUrl(e.target.value)}
-                  className="h-9 text-xs border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30"
+                  className="h-9 text-xs border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30"
                   required
                 />
               </div>
 
               {bannerImageUrl && (
-                <div className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                  <span className="text-[10px] text-white/40 block mb-1">Image Preview:</span>
+                <div className="p-2 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08]">
+                  <span className="text-[10px] text-slate-500 dark:text-white/40 block mb-1">Image Preview:</span>
                   <img src={bannerImageUrl} alt="Preview" className="h-20 w-full object-cover rounded-lg" />
                 </div>
               )}
 
               <div>
-                <label className="block text-white/60 font-semibold mb-1">Target Deep-Link / URL</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Target Deep-Link / URL</label>
                 <Input
                   type="text"
                   placeholder="knockmedic://labs/package-123 or https://..."
                   value={bannerTargetUrl}
                   onChange={(e) => setBannerTargetUrl(e.target.value)}
-                  className="h-9 text-xs border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30"
+                  className="h-9 text-xs border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-white/60 font-semibold mb-1">Display Priority Order</label>
+                  <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Display Priority Order</label>
                   <Input
                     type="number"
                     value={bannerOrder}
                     onChange={(e) => setBannerOrder(e.target.value)}
-                    className="h-9 text-xs border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30"
+                    className="h-9 text-xs border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30"
                   />
                 </div>
 
@@ -733,9 +733,9 @@ export default function ContentPage() {
                     id="bannerActive"
                     checked={bannerIsActive}
                     onChange={(e) => setBannerIsActive(e.target.checked)}
-                    className="rounded border-white/20 bg-white/[0.04] text-[#0D5C53] focus:ring-[#0D5C53] h-4 w-4"
+                    className="rounded border-white/20 bg-slate-50/85 dark:bg-white/[0.04] text-[#0D5C53] focus:ring-[#0D5C53] h-4 w-4"
                   />
-                  <label htmlFor="bannerActive" className="text-white/70 font-medium cursor-pointer">
+                  <label htmlFor="bannerActive" className="text-slate-700 dark:text-white/70 font-medium cursor-pointer">
                     Active Immediately
                   </label>
                 </div>
@@ -757,23 +757,23 @@ export default function ContentPage() {
       {/* Delete Banner Modal Dialog */}
       {isDeleteBannerOpen && selectedBanner && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#FF5A36] flex items-center gap-2">
                 <Trash2 className="h-4 w-4" />
                 Confirm Banner Deletion
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsDeleteBannerOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white hover:bg-white/[0.06]">
+              <Button variant="ghost" size="sm" onClick={() => setIsDeleteBannerOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100/90 dark:bg-white/[0.06]">
                 ✕
               </Button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
+            <div className="p-3.5 rounded-xl bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
               <p className="font-semibold">Confirm Deletion</p>
-              <p className="text-[11px] text-white/70">Are you sure you want to delete banner '{selectedBanner.title}'?</p>
+              <p className="text-[11px] text-slate-700 dark:text-white/70">Are you sure you want to delete banner '{selectedBanner.title}'?</p>
             </div>
 
-            {bannerActionError && <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">{bannerActionError}</div>}
+            {bannerActionError && <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">{bannerActionError}</div>}
 
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="outline" size="sm" onClick={() => setIsDeleteBannerOpen(false)}>

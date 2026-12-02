@@ -166,7 +166,7 @@ export default function PartnerDetailPage() {
       {/* Top Navigation */}
       <div className="flex items-center justify-between pb-2">
         <Link href="/sales/partners">
-          <Button variant="ghost" size="sm" className="text-xs text-white/70 hover:text-white">
+          <Button variant="ghost" size="sm" className="text-xs text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
             <ArrowLeft className="h-3.5 w-3.5 mr-1.5" />
             Back to Partner Directory
           </Button>
@@ -189,15 +189,15 @@ export default function PartnerDetailPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             {/* Left: Avatar + Identity */}
             <div className="flex items-center gap-4">
-              <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[#0D5C53] to-[#1A7A6F] text-white font-bold text-xl flex items-center justify-center shadow-lg shadow-[#0D5C53]/25 shrink-0 border border-white/10">
+              <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[#0D5C53] to-[#1A7A6F] text-white font-bold text-xl flex items-center justify-center shadow-lg shadow-[#0D5C53]/25 shrink-0 border border-slate-200 dark:border-white/10">
                 {getInitials(profile.fullName)}
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="text-xl font-bold text-white tracking-tight">
+                  <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
                     {profile.fullName}
                   </h1>
-                  <span className="font-mono text-xs text-white/60 bg-white/[0.05] px-2 py-0.5 rounded border border-white/10">
+                  <span className="font-mono text-xs text-slate-600 dark:text-white/60 bg-slate-50/90 dark:bg-white/[0.05] px-2 py-0.5 rounded border border-slate-200 dark:border-white/10">
                     {profile.employeeCode || 'KM-SLS-000000'}
                   </span>
                   <Badge variant="default" className="text-[10px] uppercase">
@@ -205,32 +205,32 @@ export default function PartnerDetailPage() {
                   </Badge>
                   <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                     profile.status === 'active'
-                      ? 'bg-[rgba(16,185,129,0.15)] text-[#10B981] border border-[rgba(16,185,129,0.3)]'
-                      : 'bg-white/[0.05] text-white/60 border border-white/10'
+                      ? 'bg-emerald-50 dark:bg-emerald-500/15 text-[#10B981] border border-[rgba(16,185,129,0.3)]'
+                      : 'bg-slate-50/90 dark:bg-white/[0.05] text-slate-600 dark:text-white/60 border border-slate-200 dark:border-white/10'
                   }`}>
                     {profile.status}
                   </span>
                 </div>
 
                 {/* Contact information details */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/50 pt-1">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-white/50 pt-1">
                   <span className="flex items-center gap-1.5">
-                    <Phone className="h-3.5 w-3.5 text-white/40" />
+                    <Phone className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                     {profile.phone}
                   </span>
                   {profile.email && (
                     <span className="flex items-center gap-1.5">
-                      <Mail className="h-3.5 w-3.5 text-white/40" />
+                      <Mail className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                       {profile.email}
                     </span>
                   )}
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-white/40" />
+                    <MapPin className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                     {profile.territory || 'Unassigned'}
                   </span>
                   {profile.joinedAt && (
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-white/40" />
+                      <Calendar className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                       Joined {formatDate(profile.joinedAt)}
                     </span>
                   )}
@@ -239,9 +239,9 @@ export default function PartnerDetailPage() {
             </div>
 
             {/* Right: Bank / UPI verification indicator */}
-            <div className="flex flex-col items-start md:items-end gap-1 text-xs border-t md:border-t-0 pt-3 md:pt-0 border-white/[0.08]">
-              <span className="text-white/40 text-[11px] font-medium">Payout Destination:</span>
-              <span className="font-semibold text-white flex items-center gap-1.5">
+            <div className="flex flex-col items-start md:items-end gap-1 text-xs border-t md:border-t-0 pt-3 md:pt-0 border-slate-200/85 dark:border-white/[0.08]">
+              <span className="text-slate-500 dark:text-white/40 text-[11px] font-medium">Payout Destination:</span>
+              <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-[#10B981]" />
                 {profile.bankDetails?.bankName || profile.bankDetails?.upiId
                   ? `${profile.bankDetails?.bankName || 'UPI'} •••• ${profile.bankDetails?.accountNumber?.slice(-4) || ''}`
@@ -293,7 +293,7 @@ export default function PartnerDetailPage() {
 
       {/* Commission Summary Card */}
       <Card>
-        <CardHeader className="pb-3 border-b border-white/[0.06]">
+        <CardHeader className="pb-3 border-b border-slate-200/70 dark:border-white/[0.06]">
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -304,41 +304,41 @@ export default function PartnerDetailPage() {
                 Accrued earnings across all consultation verification states.
               </CardDescription>
             </div>
-            <span className="text-xs font-semibold text-white/50">
+            <span className="text-xs font-semibold text-slate-500 dark:text-white/50">
               {commissions.length} transaction{commissions.length === 1 ? '' : 's'}
             </span>
           </div>
         </CardHeader>
         <CardContent className="p-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-[rgba(245,158,11,0.1)] border border-[rgba(245,158,11,0.25)] text-center">
+            <div className="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-[rgba(245,158,11,0.25)] text-center">
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
                 Pending Verification
               </span>
-              <p className="text-lg font-bold text-white font-mono tabular-nums mt-1">
+              <p className="text-lg font-bold text-slate-900 dark:text-white font-mono tabular-nums mt-1">
                 {formatCurrency(pendingAmount)}
               </p>
-              <p className="text-[10px] text-white/40 mt-0.5">Awaiting manager/coordinator signoff</p>
+              <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Awaiting manager/coordinator signoff</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[rgba(15,119,255,0.1)] border border-[rgba(15,119,255,0.25)] text-center">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F77FF]">
                 Approved (Ready to Pay)
               </span>
-              <p className="text-lg font-bold text-white font-mono tabular-nums mt-1">
+              <p className="text-lg font-bold text-slate-900 dark:text-white font-mono tabular-nums mt-1">
                 {formatCurrency(approvedAmount)}
               </p>
-              <p className="text-[10px] text-white/40 mt-0.5">Eligible for next payout batch</p>
+              <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Eligible for next payout batch</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[rgba(16,185,129,0.1)] border border-[rgba(16,185,129,0.25)] text-center">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
                 Settled & Paid
               </span>
-              <p className="text-lg font-bold text-white font-mono tabular-nums mt-1">
+              <p className="text-lg font-bold text-slate-900 dark:text-white font-mono tabular-nums mt-1">
                 {formatCurrency(paidAmount)}
               </p>
-              <p className="text-[10px] text-white/40 mt-0.5">Transferred via bank / UPI</p>
+              <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Transferred via bank / UPI</p>
             </div>
           </div>
         </CardContent>
@@ -346,7 +346,7 @@ export default function PartnerDetailPage() {
 
       {/* Recent Leads Table */}
       <Card>
-        <CardHeader className="pb-3 border-b border-white/[0.06]">
+        <CardHeader className="pb-3 border-b border-slate-200/70 dark:border-white/[0.06]">
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -361,14 +361,14 @@ export default function PartnerDetailPage() {
         </CardHeader>
         <CardContent className="p-0">
           {recentLeads.length === 0 ? (
-            <div className="p-8 text-center text-xs text-white/40">
+            <div className="p-8 text-center text-xs text-slate-500 dark:text-white/40">
               No patient leads have been submitted by this partner yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/[0.06] bg-white/[0.05] text-[10px] font-semibold uppercase text-white/40 tracking-wider">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/90 dark:bg-white/[0.05] text-[10px] font-semibold uppercase text-slate-500 dark:text-white/40 tracking-wider">
                     <th className="py-3 px-4">Lead ID</th>
                     <th className="py-3 px-4">Patient</th>
                     <th className="py-3 px-4">Service</th>
@@ -378,7 +378,7 @@ export default function PartnerDetailPage() {
                     <th className="py-3 px-4">Commission</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06]">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {recentLeads.map((lead) => {
                     // Match linked commission if exists
                     const linkedComm = commissions.find(
@@ -388,47 +388,47 @@ export default function PartnerDetailPage() {
                     return (
                       <tr
                         key={lead._id}
-                        className="hover:bg-white/[0.04] transition-colors"
+                        className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors"
                       >
                         <td className="py-3 px-4 font-mono font-semibold text-[#10B981]">
                           {lead.leadId}
                         </td>
                         <td className="py-3 px-4">
-                          <p className="font-semibold text-white">
+                          <p className="font-semibold text-slate-900 dark:text-white">
                             {lead.patientName}
                           </p>
                           {lead.patientCity && (
-                            <p className="text-[10px] text-white/40">{lead.patientCity}</p>
+                            <p className="text-[10px] text-slate-500 dark:text-white/40">{lead.patientCity}</p>
                           )}
                         </td>
-                        <td className="py-3 px-4 font-medium text-white/70">
+                        <td className="py-3 px-4 font-medium text-slate-700 dark:text-white/70">
                           {lead.serviceCategory}
                         </td>
                         <td className="py-3 px-4">
                           <span
                             className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                               lead.urgency === 'urgent'
-                                ? 'bg-[rgba(255,90,54,0.15)] text-[#FF5A36] border border-[rgba(255,90,54,0.3)]'
-                                : 'bg-white/[0.05] text-white/50 border border-white/10'
+                                ? 'bg-rose-50 dark:bg-rose-500/15 text-[#FF5A36] border border-[rgba(255,90,54,0.3)]'
+                                : 'bg-slate-50/90 dark:bg-white/[0.05] text-slate-500 dark:text-white/50 border border-slate-200 dark:border-white/10'
                             }`}
                           >
                             {lead.urgency || 'normal'}
                           </span>
                         </td>
                         <td className="py-3 px-4">{getLeadStatusBadge(lead.status)}</td>
-                        <td className="py-3 px-4 text-white/50">
+                        <td className="py-3 px-4 text-slate-500 dark:text-white/50">
                           {formatDate(lead.createdAt)}
                         </td>
                         <td className="py-3 px-4">
                           {linkedComm ? (
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-white font-mono tabular-nums">
+                              <span className="font-bold text-slate-900 dark:text-white font-mono tabular-nums">
                                 {formatCurrency(linkedComm.finalAmount ?? linkedComm.calculatedAmount)}
                               </span>
                               {getCommissionStatusBadge(linkedComm.status)}
                             </div>
                           ) : (
-                            <span className="text-white/40 text-[11px]">—</span>
+                            <span className="text-slate-500 dark:text-white/40 text-[11px]">—</span>
                           )}
                         </td>
                       </tr>

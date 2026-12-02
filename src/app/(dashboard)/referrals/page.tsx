@@ -214,22 +214,22 @@ export default function ReferralsPage() {
 
             {/* Status Filter */}
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-white/40 shrink-0" />
+              <Filter className="h-4 w-4 text-slate-500 dark:text-white/40 shrink-0" />
               <select
                 value={statusFilter}
                 onChange={(e) => {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
               >
-                <option value="all" className="bg-[#0D1117] text-white">All Statuses</option>
-                <option value="pending" className="bg-[#0D1117] text-white">Pending Response</option>
-                <option value="accepted" className="bg-[#0D1117] text-white">Accepted</option>
-                <option value="visit_completed" className="bg-[#0D1117] text-white">Visit Completed</option>
-                <option value="declined" className="bg-[#0D1117] text-white">Declined</option>
-                <option value="expired" className="bg-[#0D1117] text-white">Expired</option>
-                <option value="disputed" className="bg-[#0D1117] text-white">Disputed / Flagged</option>
+                <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">All Statuses</option>
+                <option value="pending" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Pending Response</option>
+                <option value="accepted" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Accepted</option>
+                <option value="visit_completed" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Visit Completed</option>
+                <option value="declined" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Declined</option>
+                <option value="expired" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Expired</option>
+                <option value="disputed" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Disputed / Flagged</option>
               </select>
             </div>
 
@@ -308,7 +308,7 @@ export default function ReferralsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="px-6 py-3.5">Referring Doctor</th>
                     <th className="px-6 py-3.5">Referred Target</th>
@@ -319,7 +319,7 @@ export default function ReferralsPage() {
                     <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06] font-medium">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                   {referrals.map((ref) => {
                     const isSuspicious = (ref.recent7DayCount || 0) >= SUSPICIOUS_REFERRAL_COUNT_THRESHOLD || ref.isHighVolume;
                     const hasCreditLedger = typeof ref.walletCreditId === 'object' && ref.walletCreditId !== null;
@@ -327,11 +327,11 @@ export default function ReferralsPage() {
                     return (
                       <tr
                         key={ref._id}
-                        className="hover:bg-white/[0.04] transition-colors"
+                        className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors"
                       >
                         {/* Referring Doctor */}
                         <td className="px-6 py-4">
-                          <div className="flex items-center gap-2 font-semibold text-white">
+                          <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                             <span>Dr. {ref.fromDoctorName}</span>
                             {isSuspicious && (
                               <Badge variant="warning" className="text-[9px] px-1.5 py-0 flex items-center gap-1">
@@ -339,14 +339,14 @@ export default function ReferralsPage() {
                               </Badge>
                             )}
                           </div>
-                          <div className="text-[11px] text-white/50">
+                          <div className="text-[11px] text-slate-500 dark:text-white/50">
                             {typeof ref.fromDoctorId === 'object' ? ref.fromDoctorId?.specialization : ''}
                           </div>
                         </td>
 
                         {/* Referred Target */}
                         <td className="px-6 py-4">
-                          <div className="font-semibold text-white flex items-center gap-1.5">
+                          <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                             {ref.targetType === 'doctor' ? (
                               <Stethoscope className="h-3.5 w-3.5 text-emerald-400" />
                             ) : (
@@ -354,17 +354,17 @@ export default function ReferralsPage() {
                             )}
                             {ref.targetName}
                           </div>
-                          <div className="text-[11px] text-white/50 capitalize">
+                          <div className="text-[11px] text-slate-500 dark:text-white/50 capitalize">
                             Target: {ref.targetType}
                           </div>
                         </td>
 
                         {/* Patient */}
                         <td className="px-6 py-4">
-                          <div className="font-semibold text-white">
+                          <div className="font-semibold text-slate-900 dark:text-white">
                             {ref.patient?.name || 'Patient'}
                           </div>
-                          <div className="text-[11px] text-white/50">
+                          <div className="text-[11px] text-slate-500 dark:text-white/50">
                             {ref.patient?.age ? `${ref.patient.age} yrs` : ''} {ref.patient?.gender || ''}
                           </div>
                         </td>
@@ -387,14 +387,14 @@ export default function ReferralsPage() {
                               ₹100 Credited
                             </Badge>
                           ) : (
-                            <Badge variant="outline" className="text-[9px] text-white/40 uppercase">
+                            <Badge variant="outline" className="text-[9px] text-slate-500 dark:text-white/40 uppercase">
                               Pending Visit
                             </Badge>
                           )}
                         </td>
 
                         {/* Date */}
-                        <td className="px-6 py-4 text-white/50">
+                        <td className="px-6 py-4 text-slate-500 dark:text-white/50">
                           {formatDate(ref.createdAt)}
                         </td>
 
@@ -406,7 +406,7 @@ export default function ReferralsPage() {
                               size="sm"
                               onClick={() => handleOpenDetail(ref)}
                               title="View Details"
-                              className="h-8 px-2 text-xs text-white/70 hover:text-white"
+                              className="h-8 px-2 text-xs text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white"
                             >
                               <Eye className="h-3.5 w-3.5 mr-1" /> View
                             </Button>
@@ -478,24 +478,24 @@ export default function ReferralsPage() {
       {/* Referral Details Modal Dialog */}
       {isDetailOpen && selectedReferral && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-6 text-xs text-white animate-in zoom-in-95 duration-150 my-8">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-6 text-xs text-slate-900 dark:text-white animate-in zoom-in-95 duration-150 my-8">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-4">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <GitPullRequest className="h-4 w-4 text-emerald-400" />
                   Referral Record Details
                 </h3>
-                <p className="text-[11px] text-white/50 font-mono mt-0.5">ID: {selectedReferral._id}</p>
+                <p className="text-[11px] text-slate-500 dark:text-white/50 font-mono mt-0.5">ID: {selectedReferral._id}</p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setIsDetailOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsDetailOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             {/* Referring & Target Doctor Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1.5">
-                <div className="font-semibold text-white flex items-center gap-1.5 border-b pb-1 border-white/[0.06]">
+              <div className="p-3.5 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-1.5">
+                <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 border-b pb-1 border-slate-200/70 dark:border-white/[0.06]">
                   <Stethoscope className="h-3.5 w-3.5 text-emerald-400" /> Referring Doctor
                 </div>
                 <p className="font-semibold text-sm">Dr. {selectedReferral.fromDoctorName}</p>
@@ -506,33 +506,33 @@ export default function ReferralsPage() {
                 )}
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1.5">
-                <div className="font-semibold text-white flex items-center gap-1.5 border-b pb-1 border-white/[0.06]">
+              <div className="p-3.5 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-1.5">
+                <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 border-b pb-1 border-slate-200/70 dark:border-white/[0.06]">
                   <Building2 className="h-3.5 w-3.5 text-[#0F77FF]" /> Referred Target
                 </div>
                 <p className="font-semibold text-sm">{selectedReferral.targetName}</p>
-                <p className="text-white/50 capitalize">Type: {selectedReferral.targetType}</p>
+                <p className="text-slate-500 dark:text-white/50 capitalize">Type: {selectedReferral.targetType}</p>
               </div>
             </div>
 
             {/* Patient & Notes */}
-            <div className="p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] space-y-3">
+            <div className="p-4 rounded-xl border border-slate-200/85 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.02] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Patient:</span>
-                <span className="font-semibold text-white">
+                <span className="text-slate-500 dark:text-white/50">Patient:</span>
+                <span className="font-semibold text-slate-900 dark:text-white">
                   {selectedReferral.patient?.name || 'Patient'} ({selectedReferral.patient?.age || 'N/A'} yrs, {selectedReferral.patient?.gender || 'N/A'})
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white/50">Visit Status:</span>
+                <span className="text-slate-500 dark:text-white/50">Visit Status:</span>
                 <Badge variant={getStatusBadgeVariant(selectedReferral.status)}>
                   {selectedReferral.status}
                 </Badge>
               </div>
               {selectedReferral.note && (
-                <div className="pt-2 border-t border-white/[0.06]">
-                  <span className="text-white/50 block mb-1">Clinical Note:</span>
-                  <p className="text-white/80 bg-white/[0.03] p-2.5 rounded-lg border border-white/[0.06]">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06]">
+                  <span className="text-slate-500 dark:text-white/50 block mb-1">Clinical Note:</span>
+                  <p className="text-slate-700 dark:text-white/80 bg-slate-50/75 dark:bg-white/[0.03] p-2.5 rounded-lg border border-slate-200/70 dark:border-white/[0.06]">
                     "{selectedReferral.note}"
                   </p>
                 </div>
@@ -541,9 +541,9 @@ export default function ReferralsPage() {
 
             {/* Attachments if present */}
             {selectedReferral.attachments && selectedReferral.attachments.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-2">
-                <div className="font-semibold text-white flex items-center gap-1.5">
-                  <Paperclip className="h-3.5 w-3.5 text-white/50" /> Medical Attachments ({selectedReferral.attachments.length})
+              <div className="p-3.5 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-2">
+                <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Paperclip className="h-3.5 w-3.5 text-slate-500 dark:text-white/50" /> Medical Attachments ({selectedReferral.attachments.length})
                 </div>
                 <div className="space-y-1">
                   {selectedReferral.attachments.map((att, idx) => (
@@ -561,7 +561,7 @@ export default function ReferralsPage() {
               </div>
             )}
 
-            <div className="flex justify-end pt-2 border-t border-white/[0.08]">
+            <div className="flex justify-end pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
               <Button size="sm" onClick={() => setIsDetailOpen(false)}>
                 Close Details
               </Button>
@@ -573,38 +573,38 @@ export default function ReferralsPage() {
       {/* Approve Credit Confirmation Modal */}
       {isApproveOpen && selectedReferral && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4" />
                 Approve Wallet Credit
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsApproveOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsApproveOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[rgba(13,92,83,0.15)] border border-[rgba(13,92,83,0.3)] text-emerald-300 space-y-2">
+            <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-[rgba(13,92,83,0.2)] border border-[rgba(13,92,83,0.3)] text-emerald-300 space-y-2">
               <p className="font-semibold">Confirm ₹100 Wallet Credit Settlement</p>
-              <p className="text-[11px] text-white/70">
-                You are approving a ₹100 referral wallet credit for <strong className="text-white">Dr. {selectedReferral.fromDoctorName}</strong> for referring patient <strong className="text-white">{selectedReferral.patient?.name || 'Patient'}</strong>.
+              <p className="text-[11px] text-slate-700 dark:text-white/70">
+                You are approving a ₹100 referral wallet credit for <strong className="text-slate-900 dark:text-white">Dr. {selectedReferral.fromDoctorName}</strong> for referring patient <strong className="text-slate-900 dark:text-white">{selectedReferral.patient?.name || 'Patient'}</strong>.
               </p>
             </div>
 
             {actionError && (
-              <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
+              <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
                 {actionError}
               </div>
             )}
 
             {actionSuccess && (
-              <div className="p-3 rounded-lg bg-[rgba(16,185,129,0.15)] border border-[rgba(16,185,129,0.3)] text-emerald-400 text-xs font-semibold">
+              <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-[rgba(16,185,129,0.3)] text-emerald-400 text-xs font-semibold">
                 {actionSuccess}
               </div>
             )}
 
             {!actionSuccess && (
-              <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.08]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
                 <Button variant="outline" size="sm" onClick={() => setIsApproveOpen(false)}>
                   Cancel
                 </Button>
@@ -620,32 +620,32 @@ export default function ReferralsPage() {
       {/* Dispute Confirmation Modal */}
       {isDisputeOpen && selectedReferral && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#FF5A36] flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4" />
                 Dispute & Reverse Referral Credit
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsDisputeOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsDisputeOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
+            <div className="p-3.5 rounded-xl bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
               <p className="font-semibold">Confirm Dispute Action</p>
-              <p className="text-[11px] text-white/70">
-                This will mark the referral from <strong className="text-white">Dr. {selectedReferral.fromDoctorName}</strong> as disputed and reverse any settled wallet credit.
+              <p className="text-[11px] text-slate-700 dark:text-white/70">
+                This will mark the referral from <strong className="text-slate-900 dark:text-white">Dr. {selectedReferral.fromDoctorName}</strong> as disputed and reverse any settled wallet credit.
               </p>
             </div>
 
             {actionError && (
-              <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
+              <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
                 {actionError}
               </div>
             )}
 
             {actionSuccess && (
-              <div className="p-3 rounded-lg bg-[rgba(16,185,129,0.15)] border border-[rgba(16,185,129,0.3)] text-emerald-400 text-xs font-semibold">
+              <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-[rgba(16,185,129,0.3)] text-emerald-400 text-xs font-semibold">
                 {actionSuccess}
               </div>
             )}
@@ -653,7 +653,7 @@ export default function ReferralsPage() {
             {!actionSuccess && (
               <form onSubmit={handleExecuteDispute} className="space-y-4">
                 <div>
-                  <label className="block text-white/70 font-semibold mb-1">Reason for Dispute / Reversal</label>
+                  <label className="block text-slate-700 dark:text-white/70 font-semibold mb-1">Reason for Dispute / Reversal</label>
                   <Input
                     type="text"
                     placeholder="Suspicious volume / patient visit invalid..."
@@ -664,7 +664,7 @@ export default function ReferralsPage() {
                   />
                 </div>
 
-                <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.08]">
+                <div className="flex justify-end gap-2 pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
                   <Button type="button" variant="outline" size="sm" onClick={() => setIsDisputeOpen(false)}>
                     Cancel
                   </Button>

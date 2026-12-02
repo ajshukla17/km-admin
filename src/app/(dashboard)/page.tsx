@@ -3,18 +3,20 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import {
-  Siren,
-  CalendarCheck,
-  UserCheck,
-  UserPlus,
-  ArrowRight,
-  TrendingUp,
   Activity,
-  CheckCircle2,
-  Clock,
+  ShieldAlert,
+  CalendarCheck,
+  Users,
   RefreshCw,
-  Wallet,
+  ArrowRight,
+  Stethoscope,
+  FlaskConical,
+  CreditCard,
+  TrendingUp,
   AlertCircle,
+  Wallet,
+  Ticket,
+  Headset,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -22,12 +24,18 @@ import {
   Area,
   XAxis,
   YAxis,
-  Tooltip,
   CartesianGrid,
+  Tooltip,
 } from 'recharts';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { StatCard } from '@/components/shared/StatCard';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -37,336 +45,379 @@ import { DashboardStatsData, ActivityLogItem } from '@/types/admin';
 import { useSocket } from '@/hooks/useSocket';
 
 function formatRelativeTime(dateInput: string | Date): string {
-  const d = new Date(dateInput);
-  const now = new Date();
-  const diffMs = now.getTime() - d.getTime();
-  const diffSec = Math.floor(diffMs / 1000);
-  const diffMin = Math.floor(diffSec / 60);
-  const diffHour = Math.floor(diffMin / 60);
-
-  if (diffSec < 60) return 'Just now';
-  if (diffMin < 60) return `${diffMin} min ago`;
-  if (diffHour < 24) return `${diffHour} hr${diffHour > 1 ? 's' : ''} ago`;
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const date = new Date(dateInput);
+  const diffMs = Date.now() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
+  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
 
-export default function DashboardPage() {
+export default function AdminDashboardPage() {
   const [stats, setStats] = useState<DashboardStatsData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Live Socket callback when an SOS request is created or updated
-  const handleSosSocketUpdate = useCallback(() => {
-    setStats((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        metrics: {
-          ...prev.metrics,
-          sosCount: prev.metrics.sosCount + 1,
-        },
-      };
-    });
-  }, []);
-
   const { isConnected, status: socketStatus } = useSocket({
-    onSosUpdate: handleSosSocketUpdate,
+    onSosUpdate: () => {
+      setStats((prev) =>
+        prev
+          ? {
+              ...prev,
+              metrics: {
+                ...prev.metrics,
+                sosCount: prev.metrics.sosCount + 1,
+              },
+            }
+          : prev
+      );
+    },
   });
 
-  const fetchStats = async () => {
-    setIsRefreshing(true);
+  const loadDashboardStats = useCallback(async (silent = false) => {
+    if (!silent) setIsLoading(true);
+    else setIsRefreshing(true);
     setError(null);
+
     try {
       const data = await adminApi.getStats();
       setStats(data);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to load dashboard metrics';
-      setError(msg);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Unable to load dashboard telemetry.'
+      );
     } finally {
       setIsLoading(false);
       setIsRefreshing(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchStats();
+    let active = true;
+    adminApi
+      .getStats()
+      .then((data) => {
+        if (!active) return;
+        setStats(data);
+        setError(null);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Unable to load dashboard telemetry.'
+        );
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const metrics = stats?.metrics;
   const charts = stats?.charts;
   const activityLog = stats?.activityLog || [];
 
+  const typeIconMap: Record<ActivityLogItem['type'], React.ElementType> = {
+    appointment: CalendarCheck,
+    user: Users,
+    sos: ShieldAlert,
+    doctor: Stethoscope,
+    lab: FlaskConical,
+    system: CreditCard,
+  };
+
   return (
-    <div className="space-y-8 animate-in fade-in-50 duration-200">
-      {/* Page Header with Live Socket Status */}
+    <div className="space-y-6">
       <PageHeader
         title="Dashboard Overview"
-        subtitle="Real-time operations, emergency dispatch tracking, and provider verification."
+        subtitle="Real-time operational telemetry, Cashfree payment streams, emergency dispatch monitoring, and provider onboarding."
         action={
-          <div className="flex items-center gap-3">
-            {/* Live Socket Connection Badge */}
+          <div className="flex flex-wrap items-center gap-2.5">
             <div
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium transition-all ${
-                isConnected
-                  ? 'bg-[rgba(16,185,129,0.15)] border-[rgba(16,185,129,0.3)] text-[#10B981]'
-                  : 'bg-[rgba(245,158,11,0.15)] border-[rgba(245,158,11,0.3)] text-[#F59E0B]'
-              }`}
               title={`Socket Status: ${socketStatus}`}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200"
             >
-              <span className="relative flex h-2 w-2">
-                {isConnected && (
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                )}
-                <span
-                  className={`relative inline-flex rounded-full h-2 w-2 ${
-                    isConnected ? 'bg-[#10B981]' : 'bg-[#F59E0B]'
-                  }`}
-                />
-              </span>
-              <span className="hidden sm:inline">
-                {isConnected ? 'Live Socket Connected' : 'Reconnecting Feed'}
-              </span>
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                }`}
+              />
+              {isConnected ? 'Live Socket Connected' : 'Polling Feed'}
             </div>
 
+            <Link href="/events">
+              <Button variant="outline" size="sm" className="h-9 rounded-xl gap-1.5">
+                <Ticket className="h-3.5 w-3.5 text-[#0D5C53] dark:text-emerald-400" />
+                Cashfree Events
+              </Button>
+            </Link>
+
             <Button
-              variant="outline"
               size="sm"
-              onClick={fetchStats}
-              disabled={isRefreshing}
-              className="text-xs h-9"
+              onClick={() => loadDashboardStats(true)}
+              disabled={isRefreshing || isLoading}
+              className="h-9 rounded-xl gap-1.5"
             >
-              <RefreshCw className={`h-3.5 w-3.5 mr-2 ${isRefreshing ? 'animate-spin' : ''}`} />
-              Refresh Data
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
+              />
+              Refresh Telemetry
             </Button>
           </div>
         }
       />
 
-      {/* Error Alert if backend fetch failed */}
       {error && (
-        <div className="p-4 rounded-xl bg-[rgba(255,90,54,0.15)] border border-[rgba(255,90,54,0.3)] text-[#FF5A36] text-xs flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-300 text-sm"
+        >
+          <div className="flex items-center gap-2.5">
             <AlertCircle className="h-4 w-4 shrink-0" />
-            <span className="font-medium">{error}</span>
+            <span>{error}</span>
           </div>
-          <Button variant="ghost" size="sm" onClick={fetchStats} className="h-7 text-xs text-[#FF5A36] underline font-semibold">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => loadDashboardStats(true)}
+          >
             Retry
           </Button>
         </div>
       )}
 
-      {/* Primary KPI Metric Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* Top 4 Architectural KPI Readouts */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {isLoading ? (
           <>
-            <Skeleton className="h-32 rounded-[14px]" />
-            <Skeleton className="h-32 rounded-[14px]" />
-            <Skeleton className="h-32 rounded-[14px]" />
-            <Skeleton className="h-32 rounded-[14px]" />
+            <Skeleton className="h-36 rounded-2xl" />
+            <Skeleton className="h-36 rounded-2xl" />
+            <Skeleton className="h-36 rounded-2xl" />
+            <Skeleton className="h-36 rounded-2xl" />
           </>
         ) : (
           <>
             <StatCard
               title="Active SOS Requests"
               value={metrics?.sosCount ?? 0}
-              description="Live ambulance emergency dispatches"
-              icon={Siren}
-              type="sos"
-              trend={{ value: isConnected ? 'Live Socket' : 'Polling', positive: isConnected }}
+              icon={ShieldAlert}
+              glowColor="sos"
+              trend={{
+                value: isConnected ? 'Live Feed' : 'Polling',
+                positive: isConnected,
+              }}
+              description="Live ambulance emergency dispatches & triage"
             />
             <StatCard
               title="Today's Appointments"
               value={metrics?.todayAppointments ?? 0}
-              description="Scheduled consultations for today"
               icon={CalendarCheck}
-              type="appointments"
+              glowColor="emerald"
               trend={{ value: 'Scheduled', positive: true }}
+              description="Active consultations queued for today"
             />
             <StatCard
               title="Pending Verifications"
               value={metrics?.pendingVerifications ?? 0}
-              description={`${metrics?.pendingDoctors ?? 0} Docs, ${metrics?.pendingLabs ?? 0} Labs, ${metrics?.pendingHospitals ?? 0} Hosp`}
-              icon={UserCheck}
-              type="verification"
-              trend={{ value: 'Action Required', positive: false }}
+              icon={Stethoscope}
+              glowColor="amber"
+              trend={{
+                value:
+                  (metrics?.pendingVerifications ?? 0) > 0
+                    ? 'Action Required'
+                    : 'All Reviewed',
+                positive: (metrics?.pendingVerifications ?? 0) === 0,
+              }}
+              description={`${metrics?.pendingDoctors ?? 0} Docs · ${metrics?.pendingLabs ?? 0} Labs · ${metrics?.pendingHospitals ?? 0} Hosp`}
             />
             <StatCard
               title="New Signups (7 Days)"
               value={metrics?.newSignups ?? 0}
-              description={`Total Patients: ${metrics?.totalPatients ?? 0}`}
-              icon={UserPlus}
-              type="users"
-              trend={{ value: 'Real DB Data', positive: true }}
+              icon={Users}
+              glowColor="info"
+              trend={{ value: 'Verified DB', positive: true }}
+              description={`Total Registered Patients: ${metrics?.totalPatients ?? 0}`}
             />
           </>
         )}
       </div>
 
-      {/* Main Analytics Chart & Quick Operations Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* User Onboarding Trend Chart (2 columns) */}
-        <Card className="lg:col-span-2 rounded-[14px] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)]">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+      {/* Main Analytics + Quick Command Actions */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <Card className="lg:col-span-8">
+          <CardHeader className="flex flex-row items-center justify-between gap-4 pb-3">
             <div>
-              <CardTitle className="text-base flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-[#1A7A6F]" />
-                User Onboarding & Growth Trend
+              <CardTitle className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-[#0D5C53] dark:text-emerald-400" />
+                User Onboarding &amp; Growth Velocity
               </CardTitle>
-              <CardDescription className="text-xs">
-                Real signup velocity over the past 7 days
+              <CardDescription className="mt-1">
+                Platform registration trend sampled over the past 7 days
               </CardDescription>
             </div>
-            <Badge variant="live" className="text-[11px]">
-              Last 7 Days
+            <Badge variant="live" showDot>
+              7-Day Window
             </Badge>
           </CardHeader>
-          <CardContent className="pt-4">
+          <CardContent className="h-[300px] pt-2">
             {isLoading ? (
-              <Skeleton className="h-72 w-full rounded-xl" />
+              <Skeleton className="h-full w-full rounded-xl" />
             ) : charts?.userGrowth && charts.userGrowth.length > 0 ? (
-              <div className="h-72 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={charts.userGrowth} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="signupGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#0D5C53" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#0D5C53" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.4)' }} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.4)' }} allowDecimals={false} />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: '#0D1117',
-                        borderColor: 'rgba(255,255,255,0.12)',
-                        borderRadius: '12px',
-                        color: '#ffffff',
-                        fontSize: '12px',
-                      }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="signups"
-                      stroke="#0D5C53"
-                      strokeWidth={2.5}
-                      fillOpacity={1}
-                      fill="url(#signupGradient)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={charts.userGrowth}
+                  margin={{ top: 12, right: 12, left: -18, bottom: 0 }}
+                >
+                  <defs>
+                    <linearGradient id="studioGrowthFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#0EA5E9" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid
+                    strokeDasharray="4 4"
+                    stroke="rgba(148, 163, 184, 0.25)"
+                    vertical={false}
+                  />
+                  <XAxis
+                    dataKey="date"
+                    tick={{ fill: '#64748B', fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fill: '#64748B', fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+                      borderColor: 'rgba(13, 92, 83, 0.18)',
+                      borderRadius: '12px',
+                      boxShadow: '0 10px 30px -10px rgba(15, 23, 42, 0.16)',
+                      color: '#0F172A',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="signups"
+                    stroke="#0D5C53"
+                    strokeWidth={2.5}
+                    fillOpacity={1}
+                    fill="url(#studioGrowthFill)"
+                    activeDot={{ r: 5, fill: '#10B981', stroke: '#ffffff', strokeWidth: 2 }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
             ) : (
-              <EmptyState title="No signup trend data" description="User registration history will appear here." />
+              <EmptyState
+                icon={TrendingUp}
+                title="No Growth Samples Yet"
+                description="Signups over the next week will plot live on this telemetry chart."
+              />
             )}
           </CardContent>
         </Card>
 
-        {/* Quick Operations Panel */}
-        <Card className="flex flex-col justify-between rounded-[14px] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)]">
-          <div>
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <Activity className="h-4 w-4 text-[#1A7A6F]" />
-                Quick Admin Actions
-              </CardTitle>
-              <CardDescription className="text-xs">
-                Operational shortcuts & module navigation
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Link href="/verification" className="block">
-                <div className="p-3.5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.06)] hover:border-[rgba(13,92,83,0.4)] hover:-translate-y-[1px] transition-all flex items-center justify-between group">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[rgba(245,158,11,0.15)] text-[#F59E0B] flex items-center justify-center shrink-0">
-                      <UserCheck className="h-4 w-4" />
+        {/* Quick Command Shortcuts */}
+        <Card className="lg:col-span-4">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2">
+              <Activity className="h-4 w-4 text-[#0D5C53] dark:text-emerald-400" />
+              Quick Command Modules
+            </CardTitle>
+            <CardDescription>
+              Instant operational shortcuts across the KnockMedic studio
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2.5">
+            {[
+              {
+                href: '/events',
+                title: 'Events & Cashfree Payments',
+                sub: 'Track Cashfree orders, sync & event passes',
+                icon: Ticket,
+                tint: 'bg-emerald-50 dark:bg-emerald-500/15 text-[#0D5C53] dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/25',
+              },
+              {
+                href: '/verification',
+                title: 'Verification Queue',
+                sub: `${metrics?.pendingVerifications ?? 0} applications awaiting approval`,
+                icon: ShieldAlert,
+                tint: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/25',
+              },
+              {
+                href: '/enquiries',
+                title: 'Patient & SOS Enquiries',
+                sub: `${metrics?.sosCount ?? 0} live dispatches & callback queue`,
+                icon: Headset,
+                tint: 'bg-orange-50 dark:bg-orange-500/15 text-[#FF5A36] border-orange-200/80 dark:border-orange-500/25',
+              },
+              {
+                href: '/appointments',
+                title: 'Manage Appointments',
+                sub: 'Filter schedules, video visits & status',
+                icon: CalendarCheck,
+                tint: 'bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-200/80 dark:border-sky-500/25',
+              },
+              {
+                href: '/wallet',
+                title: 'Doctor & Lab Wallets',
+                sub: 'Inspect balances and payout settlements',
+                icon: Wallet,
+                tint: 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-200/80 dark:border-teal-500/25',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/75 dark:border-white/8 hover:bg-white dark:hover:bg-white/[0.06] hover:border-emerald-500/35 hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={`h-9 w-9 rounded-xl border flex items-center justify-center shrink-0 ${item.tint}`}
+                    >
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <div>
-                      <p className="text-xs font-semibold text-white group-hover:text-[#F59E0B] transition-colors">
-                        Verification Queue
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0D5C53] dark:group-hover:text-emerald-300 transition-colors truncate">
+                        {item.title}
                       </p>
-                      <p className="text-[11px] text-[rgba(255,255,255,0.4)]">
-                        {metrics?.pendingVerifications ?? 0} applications pending review
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {item.sub}
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[rgba(255,255,255,0.3)] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
-                </div>
-              </Link>
-
-              <Link href="/sos" className="block">
-                <div className="p-3.5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.06)] hover:border-[rgba(13,92,83,0.4)] hover:-translate-y-[1px] transition-all flex items-center justify-between group">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[rgba(255,90,54,0.15)] text-[#FF5A36] flex items-center justify-center shrink-0">
-                      <Siren className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-white group-hover:text-[#FF5A36] transition-colors">
-                        SOS Emergency Dispatch
-                      </p>
-                      <p className="text-[11px] text-[rgba(255,255,255,0.4)]">
-                        {metrics?.sosCount ?? 0} active ambulance dispatches
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-[rgba(255,255,255,0.3)] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
-                </div>
-              </Link>
-
-              <Link href="/appointments" className="block">
-                <div className="p-3.5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.06)] hover:border-[rgba(13,92,83,0.4)] hover:-translate-y-[1px] transition-all flex items-center justify-between group">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[rgba(13,92,83,0.2)] text-[#1A7A6F] flex items-center justify-center shrink-0">
-                      <CalendarCheck className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-white group-hover:text-[#1A7A6F] transition-colors">
-                        Manage Appointments
-                      </p>
-                      <p className="text-[11px] text-[rgba(255,255,255,0.4)]">Filter, reschedule or initiate refunds</p>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-[rgba(255,255,255,0.3)] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
-                </div>
-              </Link>
-
-              <Link href="/wallet" className="block">
-                <div className="p-3.5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.06)] hover:border-[rgba(13,92,83,0.4)] hover:-translate-y-[1px] transition-all flex items-center justify-between group">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[rgba(13,92,83,0.2)] text-[#0D5C53] flex items-center justify-center shrink-0">
-                      <Wallet className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-white group-hover:text-[#1A7A6F] transition-colors">
-                        Doctor & Lab Wallets
-                      </p>
-                      <p className="text-[11px] text-[rgba(255,255,255,0.4)]">Balances and payout requests</p>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-[rgba(255,255,255,0.3)] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
-                </div>
-              </Link>
-            </CardContent>
-          </div>
+                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#0D5C53] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
+              );
+            })}
+          </CardContent>
         </Card>
       </div>
 
-      {/* Platform Activity Log (Real Database Merged Stream) */}
-      <Card className="rounded-[14px] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)]">
-        <CardHeader className="flex flex-row items-center justify-between">
+      {/* Live Operational Activity Stream */}
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between gap-4 pb-3">
           <div>
-            <CardTitle className="text-base flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#1A7A6F]" />
-              Recent Operations & Activity Stream
-            </CardTitle>
-            <CardDescription className="text-xs">
-              Live merged stream of bookings, signups, SOS dispatches, and KYC applications
+            <CardTitle>Recent Operational Activity</CardTitle>
+            <CardDescription>
+              Audit events, provider onboarding, and consultation dispatches
             </CardDescription>
           </div>
-          <Badge variant="outline" className="text-[11px]">
-            {activityLog.length} Events Logged
-          </Badge>
+          <Badge variant="info">{activityLog.length} Events Logged</Badge>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -377,41 +428,36 @@ export default function DashboardPage() {
             </div>
           ) : activityLog.length === 0 ? (
             <EmptyState
-              title="No recent activity logged"
-              description="Platform operations will appear here as users, appointments, and SOS dispatches occur."
+              icon={Activity}
+              title="No Recent Activity Logged"
+              description="System events, registrations, and payments will stream here automatically."
             />
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {activityLog.map((log: ActivityLogItem) => {
-                const typeIconMap = {
-                  appointment: CalendarCheck,
-                  user: UserPlus,
-                  sos: Siren,
-                  doctor: UserCheck,
-                  lab: UserCheck,
-                  system: CheckCircle2,
-                };
                 const LogIcon = typeIconMap[log.type] || Activity;
-
                 return (
                   <div
                     key={log.id}
-                    className="flex items-center justify-between p-3.5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.05)] text-xs transition-colors"
+                    className="py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-white/[0.02] px-2 -mx-2 rounded-xl transition-colors"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-xl bg-[rgba(255,255,255,0.05)] text-[rgba(255,255,255,0.7)] border border-[rgba(255,255,255,0.08)] shrink-0">
-                        <LogIcon className="h-4 w-4" />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="h-9 w-9 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/8 flex items-center justify-center shrink-0">
+                        <LogIcon className="h-4 w-4 text-[#0D5C53] dark:text-emerald-400" />
                       </div>
-                      <div>
-                        <p className="font-semibold text-white">
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
                           {log.title}
                         </p>
-                        <p className="text-[11px] text-[rgba(255,255,255,0.4)] mt-0.5">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                           {formatRelativeTime(log.timestamp)}
                         </p>
                       </div>
                     </div>
-                    <Badge variant={log.badgeVariant || 'default'} className="text-[10px] px-2.5 py-0.5 capitalize">
+                    <Badge
+                      variant={log.badgeVariant || 'default'}
+                      className="text-[10px] px-2.5 py-0.5 capitalize shrink-0"
+                    >
                       {log.badge}
                     </Badge>
                   </div>

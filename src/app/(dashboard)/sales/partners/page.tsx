@@ -261,14 +261,14 @@ export default function PartnersDirectoryPage() {
               <select
                 value={roleFilter}
                 onChange={handleRoleChange}
-                className="w-full h-9 rounded-md border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.06)] px-3 py-1 text-xs text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
+                className="w-full h-9 rounded-md border border-slate-200 dark:border-white/10 bg-slate-100/90 dark:bg-white/[0.06] px-3 py-1 text-xs text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
               >
-                <option value="sales_partner" className="bg-[#0D1117] text-white">Role: Partners Only</option>
-                <option value="sales_coordinator" className="bg-[#0D1117] text-white">Role: Coordinators</option>
-                <option value="sales_manager" className="bg-[#0D1117] text-white">Role: Managers</option>
-                <option value="sales_finance" className="bg-[#0D1117] text-white">Role: Finance</option>
-                <option value="sales_super_admin" className="bg-[#0D1117] text-white">Role: Super Admin</option>
-                <option value="all" className="bg-[#0D1117] text-white">Role: All Roles</option>
+                <option value="sales_partner" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Role: Partners Only</option>
+                <option value="sales_coordinator" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Role: Coordinators</option>
+                <option value="sales_manager" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Role: Managers</option>
+                <option value="sales_finance" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Role: Finance</option>
+                <option value="sales_super_admin" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Role: Super Admin</option>
+                <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Role: All Roles</option>
               </select>
             </div>
 
@@ -277,14 +277,14 @@ export default function PartnersDirectoryPage() {
               <select
                 value={territoryFilter}
                 onChange={handleTerritoryChange}
-                className="w-full h-9 rounded-md border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.06)] px-3 py-1 text-xs text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
+                className="w-full h-9 rounded-md border border-slate-200 dark:border-white/10 bg-slate-100/90 dark:bg-white/[0.06] px-3 py-1 text-xs text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
               >
-                <option value="all" className="bg-[#0D1117] text-white">Territory: All Regions</option>
-                <option value="Mumbai South" className="bg-[#0D1117] text-white">Mumbai South</option>
-                <option value="Mumbai North" className="bg-[#0D1117] text-white">Mumbai North</option>
-                <option value="Delhi NCR" className="bg-[#0D1117] text-white">Delhi NCR</option>
-                <option value="Bangalore Central" className="bg-[#0D1117] text-white">Bangalore Central</option>
-                <option value="Pune Metro" className="bg-[#0D1117] text-white">Pune Metro</option>
+                <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Territory: All Regions</option>
+                <option value="Mumbai South" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Mumbai South</option>
+                <option value="Mumbai North" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Mumbai North</option>
+                <option value="Delhi NCR" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Delhi NCR</option>
+                <option value="Bangalore Central" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Bangalore Central</option>
+                <option value="Pune Metro" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Pune Metro</option>
               </select>
             </div>
 
@@ -293,13 +293,13 @@ export default function PartnersDirectoryPage() {
               <select
                 value={statusFilter}
                 onChange={handleStatusChange}
-                className="w-full h-9 rounded-md border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.06)] px-3 py-1 text-xs text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
+                className="w-full h-9 rounded-md border border-slate-200 dark:border-white/10 bg-slate-100/90 dark:bg-white/[0.06] px-3 py-1 text-xs text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
               >
-                <option value="all" className="bg-[#0D1117] text-white">Status: All Statuses</option>
-                <option value="active" className="bg-[#0D1117] text-white">Active</option>
-                <option value="pending_activation" className="bg-[#0D1117] text-white">Awaiting First Login</option>
-                <option value="inactive" className="bg-[#0D1117] text-white">Inactive</option>
-                <option value="suspended" className="bg-[#0D1117] text-white">Suspended</option>
+                <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Status: All Statuses</option>
+                <option value="active" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Active</option>
+                <option value="pending_activation" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Awaiting First Login</option>
+                <option value="inactive" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Inactive</option>
+                <option value="suspended" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Suspended</option>
               </select>
             </div>
           </div>
@@ -362,20 +362,20 @@ export default function PartnersDirectoryPage() {
             return (
               <Card
                 key={partner._id}
-                className="overflow-hidden border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] hover:border-[rgba(13,92,83,0.5)] transition-all group flex flex-col justify-between"
+                className="overflow-hidden border-slate-200/85 dark:border-white/[0.08] bg-white/90 dark:bg-white/[0.03] hover:border-[rgba(13,92,83,0.5)] transition-all group flex flex-col justify-between"
               >
                 <CardContent className="p-5 space-y-4">
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="h-11 w-11 rounded-full bg-[rgba(13,92,83,0.2)] text-[#1A7A6F] font-bold text-sm flex items-center justify-center shrink-0 border border-[rgba(13,92,83,0.3)] shadow-xs">
+                      <div className="h-11 w-11 rounded-full bg-emerald-50 dark:bg-[rgba(13,92,83,0.25)] text-[#1A7A6F] font-bold text-sm flex items-center justify-center shrink-0 border border-[rgba(13,92,83,0.3)] shadow-xs">
                         {getInitials(partner.fullName)}
                       </div>
                       <div className="min-w-0">
-                        <h2 className="font-bold text-sm text-white truncate group-hover:text-[#1A7A6F] transition-colors">
+                        <h2 className="font-bold text-sm text-slate-900 dark:text-white truncate group-hover:text-[#1A7A6F] transition-colors">
                           {partner.fullName}
                         </h2>
-                        <p className="text-[11px] font-mono text-[rgba(255,255,255,0.4)] truncate">
+                        <p className="text-[11px] font-mono text-slate-500 dark:text-white/40 truncate">
                           {partner.employeeCode || 'KM-SLS-000000'}
                         </p>
                       </div>
@@ -390,7 +390,7 @@ export default function PartnersDirectoryPage() {
                           Awaiting Login
                         </Badge>
                       ) : (
-                        <span className="text-[10px] text-[rgba(255,255,255,0.4)] capitalize">
+                        <span className="text-[10px] text-slate-500 dark:text-white/40 capitalize">
                           {partner.status}
                         </span>
                       )}
@@ -398,34 +398,34 @@ export default function PartnersDirectoryPage() {
                   </div>
 
                   {/* Territory & Contact */}
-                  <div className="flex items-center gap-1.5 text-xs text-[rgba(255,255,255,0.4)]">
-                    <MapPin className="h-3.5 w-3.5 text-[rgba(255,255,255,0.3)] shrink-0" />
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-white/40">
+                    <MapPin className="h-3.5 w-3.5 text-slate-400 dark:text-white/30 shrink-0" />
                     <span className="truncate">{partner.territory || 'Global / Unassigned'}</span>
                   </div>
 
                   {/* 4 Stats Grid */}
-                  <div className="grid grid-cols-4 gap-2 p-2.5 rounded-lg bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] text-center">
+                  <div className="grid grid-cols-4 gap-2 p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/[0.06] text-center">
                     <div>
-                      <p className="text-[10px] text-[rgba(255,255,255,0.4)] font-medium">Leads</p>
-                      <p className="text-xs font-bold text-white mt-0.5">
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-medium">Leads</p>
+                      <p className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                         {partner.totalLeads}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-[rgba(255,255,255,0.4)] font-medium">Done</p>
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-medium">Done</p>
                       <p className="text-xs font-bold text-[#10B981] mt-0.5">
                         {partner.completedLeads}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-[rgba(255,255,255,0.4)] font-medium">Conv %</p>
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-medium">Conv %</p>
                       <p className="text-xs font-bold text-[#1A7A6F] mt-0.5">
                         {partner.conversionRate}%
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-[rgba(255,255,255,0.4)] font-medium">Earned</p>
-                      <p className="text-xs font-bold text-white mt-0.5">
+                      <p className="text-[10px] text-slate-500 dark:text-white/40 font-medium">Earned</p>
+                      <p className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                         {formatCurrency(partner.totalEarned)}
                       </p>
                     </div>
@@ -433,13 +433,13 @@ export default function PartnersDirectoryPage() {
 
                   {/* Progress Bar: Completed / Total */}
                   <div className="space-y-1">
-                    <div className="w-full bg-[rgba(255,255,255,0.06)] h-1.5 rounded-full overflow-hidden">
+                    <div className="w-full bg-slate-100/90 dark:bg-white/[0.06] h-1.5 rounded-full overflow-hidden">
                       <div
                         className="bg-[#10B981] h-full rounded-full transition-all duration-300"
                         style={{ width: `${completionPercent}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-[10px] text-[rgba(255,255,255,0.4)]">
+                    <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-white/40">
                       <span>{formatRelativeDays(partner.lastLeadAt)}</span>
                       <span>{completionPercent}% completed</span>
                     </div>
@@ -447,7 +447,7 @@ export default function PartnersDirectoryPage() {
                 </CardContent>
 
                 {/* Footer View Link */}
-                <div className="px-5 py-3 border-t border-[rgba(255,255,255,0.06)] bg-transparent flex items-center justify-between">
+                <div className="px-5 py-3 border-t border-slate-200/70 dark:border-white/[0.06] bg-transparent flex items-center justify-between">
                   <span className="text-[11px] text-slate-500">
                     Active Leads: <strong className="text-slate-700 dark:text-slate-300">{partner.activeLeads}</strong>
                   </span>
@@ -499,9 +499,9 @@ export default function PartnersDirectoryPage() {
       {/* Invite Member Modal Dialog */}
       {isInviteModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-[rgba(255,255,255,0.12)] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs animate-in zoom-in-95 duration-150 my-8 text-white">
-            <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs animate-in zoom-in-95 duration-150 my-8 text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <UserPlus className="h-4 w-4 text-[#10B981]" />
                 Invite Sales Team Member
               </h3>
@@ -512,14 +512,14 @@ export default function PartnersDirectoryPage() {
                   setIsInviteModalOpen(false);
                   setInviteError(null);
                 }}
-                className="h-7 w-7 p-0 text-[rgba(255,255,255,0.4)] hover:text-white"
+                className="h-7 w-7 p-0 text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white"
               >
                 ✕
               </Button>
             </div>
 
             {inviteError && (
-              <div className="p-3 rounded-xl bg-[rgba(255,90,54,0.15)] border border-[rgba(255,90,54,0.3)] text-[#FF5A36] text-xs flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-[rgba(255,90,54,0.3)] text-[#FF5A36] text-xs flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{inviteError}</span>
               </div>
@@ -527,7 +527,7 @@ export default function PartnersDirectoryPage() {
 
             <form onSubmit={handleInviteSubmit} className="space-y-4">
               <div>
-                <label className="block text-[rgba(255,255,255,0.7)] font-semibold mb-1">
+                <label className="block text-slate-700 dark:text-white/70 font-semibold mb-1">
                   Full Name <span className="text-[#FF5A36]">*</span>
                 </label>
                 <Input
@@ -541,7 +541,7 @@ export default function PartnersDirectoryPage() {
               </div>
 
               <div>
-                <label className="block text-[rgba(255,255,255,0.7)] font-semibold mb-1">
+                <label className="block text-slate-700 dark:text-white/70 font-semibold mb-1">
                   Gmail Address <span className="text-[#FF5A36]">*</span>
                 </label>
                 <Input
@@ -552,31 +552,31 @@ export default function PartnersDirectoryPage() {
                   className="h-9 text-xs"
                   required
                 />
-                <p className="text-[11px] text-[rgba(255,255,255,0.4)] mt-1">
+                <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                   This exact Gmail ID will be used to login to the Sales Portal
                 </p>
               </div>
 
               <div>
-                <label className="block text-[rgba(255,255,255,0.7)] font-semibold mb-1">
+                <label className="block text-slate-700 dark:text-white/70 font-semibold mb-1">
                   Role <span className="text-[#FF5A36]">*</span>
                 </label>
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="w-full h-9 rounded-md border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.06)] px-3 py-1 text-xs text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
+                  className="w-full h-9 rounded-md border border-slate-200 dark:border-white/10 bg-slate-100/90 dark:bg-white/[0.06] px-3 py-1 text-xs text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-1 focus:ring-[#0D5C53]"
                 >
-                  <option value="sales_partner" className="bg-[#0D1117] text-white">Sales Partner</option>
-                  <option value="sales_coordinator" className="bg-[#0D1117] text-white">Sales Coordinator</option>
-                  <option value="sales_manager" className="bg-[#0D1117] text-white">Sales Manager</option>
-                  <option value="sales_finance" className="bg-[#0D1117] text-white">Finance Team</option>
-                  <option value="sales_super_admin" className="bg-[#0D1117] text-white">Super Admin</option>
+                  <option value="sales_partner" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Sales Partner</option>
+                  <option value="sales_coordinator" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Sales Coordinator</option>
+                  <option value="sales_manager" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Sales Manager</option>
+                  <option value="sales_finance" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Finance Team</option>
+                  <option value="sales_super_admin" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Super Admin</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-[rgba(255,255,255,0.7)] font-semibold mb-1">
-                  Territory <span className="text-[rgba(255,255,255,0.4)] font-normal">(Optional)</span>
+                <label className="block text-slate-700 dark:text-white/70 font-semibold mb-1">
+                  Territory <span className="text-slate-500 dark:text-white/40 font-normal">(Optional)</span>
                 </label>
                 <Input
                   type="text"
@@ -588,8 +588,8 @@ export default function PartnersDirectoryPage() {
               </div>
 
               <div>
-                <label className="block text-[rgba(255,255,255,0.7)] font-semibold mb-1">
-                  Reporting Manager <span className="text-[rgba(255,255,255,0.4)] font-normal">(Optional)</span>
+                <label className="block text-slate-700 dark:text-white/70 font-semibold mb-1">
+                  Reporting Manager <span className="text-slate-500 dark:text-white/40 font-normal">(Optional)</span>
                 </label>
                 <Input
                   type="text"
@@ -600,7 +600,7 @@ export default function PartnersDirectoryPage() {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[rgba(255,255,255,0.08)]">
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200/85 dark:border-white/[0.08]">
                 <Button
                   type="button"
                   variant="outline"

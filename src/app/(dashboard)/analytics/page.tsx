@@ -131,7 +131,7 @@ export default function AnalyticsPage() {
         title="Platform Analytics & Data Export"
         subtitle="Analyze user growth trends, booking funnel stages, revenue breakdown by module, and export CSV reports."
         action={
-          <div className="flex items-center gap-1.5 bg-[rgba(255,255,255,0.04)] p-1 rounded-xl border border-[rgba(255,255,255,0.08)]">
+          <div className="flex items-center gap-1.5 bg-slate-100/80 dark:bg-white/[0.04] p-1 rounded-xl border border-slate-200/85 dark:border-white/[0.08]">
             <Button
               variant={range === '7d' ? 'default' : 'ghost'}
               size="sm"
@@ -200,15 +200,15 @@ export default function AnalyticsPage() {
                         <stop offset="95%" stopColor="#0D5C53" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="date" stroke="rgba(255,255,255,0.4)" fontSize={10} tickLine={false} />
-                    <YAxis stroke="rgba(255,255,255,0.4)" fontSize={10} tickLine={false} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(148,163,184,0.22)" />
+                    <XAxis dataKey="date" stroke="#64748B" fontSize={10} tickLine={false} />
+                    <YAxis stroke="#64748B" fontSize={10} tickLine={false} allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0D1117',
-                        borderColor: 'rgba(255,255,255,0.12)',
+                        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+                        borderColor: 'rgba(13, 92, 83, 0.18)',
                         borderRadius: '12px',
-                        color: '#ffffff',
+                        color: '#0F172A',
                         fontSize: '12px',
                       }}
                     />
@@ -256,15 +256,15 @@ export default function AnalyticsPage() {
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={funnel} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="stage" stroke="rgba(255,255,255,0.4)" fontSize={10} tickLine={false} />
-                    <YAxis stroke="rgba(255,255,255,0.4)" fontSize={10} tickLine={false} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(148,163,184,0.22)" />
+                    <XAxis dataKey="stage" stroke="#64748B" fontSize={10} tickLine={false} />
+                    <YAxis stroke="#64748B" fontSize={10} tickLine={false} allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0D1117',
-                        borderColor: 'rgba(255,255,255,0.12)',
+                        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+                        borderColor: 'rgba(13, 92, 83, 0.18)',
                         borderRadius: '12px',
-                        color: '#ffffff',
+                        color: '#0F172A',
                         fontSize: '12px',
                       }}
                     />
@@ -309,15 +309,15 @@ export default function AnalyticsPage() {
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={revenue} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="date" stroke="rgba(255,255,255,0.4)" fontSize={10} tickLine={false} />
-                  <YAxis stroke="rgba(255,255,255,0.4)" fontSize={10} tickLine={false} tickFormatter={(val) => `₹${val}`} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(148,163,184,0.22)" />
+                  <XAxis dataKey="date" stroke="#64748B" fontSize={10} tickLine={false} />
+                  <YAxis stroke="#64748B" fontSize={10} tickLine={false} tickFormatter={(val) => `₹${val}`} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#0D1117',
-                      borderColor: 'rgba(255,255,255,0.12)',
+                      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+                      borderColor: 'rgba(13, 92, 83, 0.18)',
                       borderRadius: '12px',
-                      color: '#ffffff',
+                      color: '#0F172A',
                       fontSize: '12px',
                     }}
                     formatter={(value: any) => formatCurrency(Number(value) || 0)}
@@ -347,11 +347,11 @@ export default function AnalyticsPage() {
         <CardContent>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Users CSV */}
-            <div className="p-4 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
-              <div className="flex items-center gap-2 font-semibold text-white text-xs">
+            <div className="p-4 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
+              <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white text-xs">
                 <Users className="h-4 w-4 text-[#0F77FF]" /> Users & Accounts
               </div>
-              <p className="text-[11px] text-[rgba(255,255,255,0.4)]">
+              <p className="text-[11px] text-slate-500 dark:text-white/40">
                 User profile details, roles, emails, phones, and signup timestamps.
               </p>
               <Button
@@ -371,11 +371,11 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Appointments CSV */}
-            <div className="p-4 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
-              <div className="flex items-center gap-2 font-semibold text-white text-xs">
+            <div className="p-4 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
+              <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white text-xs">
                 <CalendarCheck className="h-4 w-4 text-[#1A7A6F]" /> Appointments Log
               </div>
-              <p className="text-[11px] text-[rgba(255,255,255,0.4)]">
+              <p className="text-[11px] text-slate-500 dark:text-white/40">
                 Consultation bookings, patient names, fees, payment, and status.
               </p>
               <Button
@@ -395,11 +395,11 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Revenue CSV */}
-            <div className="p-4 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
-              <div className="flex items-center gap-2 font-semibold text-white text-xs">
+            <div className="p-4 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
+              <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white text-xs">
                 <DollarSign className="h-4 w-4 text-[#10B981]" /> Revenue & Payments
               </div>
-              <p className="text-[11px] text-[rgba(255,255,255,0.4)]">
+              <p className="text-[11px] text-slate-500 dark:text-white/40">
                 Transaction audit, fees collected, and payment settlements.
               </p>
               <Button
@@ -419,11 +419,11 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Referrals CSV */}
-            <div className="p-4 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
-              <div className="flex items-center gap-2 font-semibold text-white text-xs">
+            <div className="p-4 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-[rgba(13,92,83,0.4)] space-y-3 transition-colors">
+              <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white text-xs">
                 <GitPullRequest className="h-4 w-4 text-[#F59E0B]" /> Doctor Referrals
               </div>
-              <p className="text-[11px] text-[rgba(255,255,255,0.4)]">
+              <p className="text-[11px] text-slate-500 dark:text-white/40">
                 Referral records, referrer doctor info, patient visits, and credits.
               </p>
               <Button

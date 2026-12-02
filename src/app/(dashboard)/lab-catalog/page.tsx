@@ -313,23 +313,23 @@ export default function LabCatalogPage() {
 
             {/* Category Filter */}
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-white/40 shrink-0" />
+              <Filter className="h-4 w-4 text-slate-500 dark:text-white/40 shrink-0" />
               <select
                 value={categoryFilter}
                 onChange={(e) => {
                   setCategoryFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
               >
-                <option value="all" className="bg-[#0D1117] text-white">All Categories</option>
-                <option value="Blood" className="bg-[#0D1117] text-white">Blood</option>
-                <option value="Urine" className="bg-[#0D1117] text-white">Urine</option>
-                <option value="Imaging" className="bg-[#0D1117] text-white">Imaging</option>
-                <option value="Diabetes" className="bg-[#0D1117] text-white">Diabetes</option>
-                <option value="Thyroid" className="bg-[#0D1117] text-white">Thyroid</option>
-                <option value="Full Body Checkup" className="bg-[#0D1117] text-white">Full Body Checkup</option>
-                <option value="Other" className="bg-[#0D1117] text-white">Other</option>
+                <option value="all" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">All Categories</option>
+                <option value="Blood" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Blood</option>
+                <option value="Urine" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Urine</option>
+                <option value="Imaging" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Imaging</option>
+                <option value="Diabetes" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Diabetes</option>
+                <option value="Thyroid" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Thyroid</option>
+                <option value="Full Body Checkup" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Full Body Checkup</option>
+                <option value="Other" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Other</option>
               </select>
             </div>
 
@@ -382,7 +382,7 @@ export default function LabCatalogPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="px-6 py-3.5">Test Name & Category</th>
                     <th className="px-6 py-3.5">Description</th>
@@ -392,19 +392,19 @@ export default function LabCatalogPage() {
                     <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06] font-medium">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                   {tests.map((t) => (
                     <tr
                       key={t.name}
-                      className="hover:bg-white/[0.04] transition-colors"
+                      className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors"
                     >
                       {/* Test Name & Category */}
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-white flex items-center gap-2">
+                        <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                           <TestTube2 className="h-4 w-4 text-emerald-400 shrink-0" />
                           {t.name}
                         </div>
-                        <div className="text-[11px] text-white/50 mt-0.5">
+                        <div className="text-[11px] text-slate-500 dark:text-white/50 mt-0.5">
                           <Badge variant="outline" className="text-[9px]">
                             {t.category || 'General'}
                           </Badge>
@@ -412,17 +412,17 @@ export default function LabCatalogPage() {
                       </td>
 
                       {/* Description */}
-                      <td className="px-6 py-4 max-w-xs truncate text-white/70">
+                      <td className="px-6 py-4 max-w-xs truncate text-slate-700 dark:text-white/70">
                         {t.description || 'No description available'}
                       </td>
 
                       {/* Prep Instructions */}
                       <td className="px-6 py-4">
-                        <div className="flex items-center gap-1.5 text-white/80">
-                          <Clock className="h-3.5 w-3.5 text-white/40" />
+                        <div className="flex items-center gap-1.5 text-slate-700 dark:text-white/80">
+                          <Clock className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                           <span>{t.reportTimeHours || 24}h report time</span>
                         </div>
-                        <div className="text-[11px] text-white/50 mt-0.5">
+                        <div className="text-[11px] text-slate-500 dark:text-white/50 mt-0.5">
                           Sample: {t.sampleType || 'Blood'} • Fasting:{' '}
                           {t.fastingRequired ? 'Yes' : 'No'}
                         </div>
@@ -517,26 +517,26 @@ export default function LabCatalogPage() {
       {/* Add / Edit Test Modal Dialog */}
       {isAddEditOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-xs text-white animate-in zoom-in-95 duration-150 my-8">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white animate-in zoom-in-95 duration-150 my-8">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <TestTube2 className="h-4 w-4 text-emerald-400" />
                 {formIsEditing ? 'Edit Lab Test' : 'Add New Lab Test'}
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsAddEditOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsAddEditOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             {actionError && (
-              <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
+              <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
                 {actionError}
               </div>
             )}
 
             <form onSubmit={handleSubmitAddEdit} className="space-y-4">
               <div>
-                <label className="block text-white/60 font-semibold mb-1">Test Name *</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Test Name *</label>
                 <Input
                   type="text"
                   placeholder="e.g. Complete Blood Count (CBC)"
@@ -549,24 +549,24 @@ export default function LabCatalogPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-white/60 font-semibold mb-1">Category</label>
+                  <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Category</label>
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                    className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
                   >
-                    <option value="Blood" className="bg-[#0D1117] text-white">Blood</option>
-                    <option value="Urine" className="bg-[#0D1117] text-white">Urine</option>
-                    <option value="Imaging" className="bg-[#0D1117] text-white">Imaging</option>
-                    <option value="Diabetes" className="bg-[#0D1117] text-white">Diabetes</option>
-                    <option value="Thyroid" className="bg-[#0D1117] text-white">Thyroid</option>
-                    <option value="Full Body Checkup" className="bg-[#0D1117] text-white">Full Body Checkup</option>
-                    <option value="Other" className="bg-[#0D1117] text-white">Other</option>
+                    <option value="Blood" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Blood</option>
+                    <option value="Urine" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Urine</option>
+                    <option value="Imaging" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Imaging</option>
+                    <option value="Diabetes" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Diabetes</option>
+                    <option value="Thyroid" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Thyroid</option>
+                    <option value="Full Body Checkup" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Full Body Checkup</option>
+                    <option value="Other" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Other</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-white/60 font-semibold mb-1">Base Price (INR ₹) *</label>
+                  <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Base Price (INR ₹) *</label>
                   <Input
                     type="number"
                     min="1"
@@ -580,19 +580,19 @@ export default function LabCatalogPage() {
               </div>
 
               <div>
-                <label className="block text-white/60 font-semibold mb-1">Description / Prep Instructions</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Description / Prep Instructions</label>
                 <textarea
                   rows={3}
                   placeholder="8-10 hours overnight fasting required..."
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-white/[0.04] p-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#0D5C53]"
+                  className="w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] p-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30 focus:outline-none focus:border-[#0D5C53]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-white/60 font-semibold mb-1">Sample Type</label>
+                  <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Sample Type</label>
                   <Input
                     type="text"
                     placeholder="e.g. Blood, Urine"
@@ -603,7 +603,7 @@ export default function LabCatalogPage() {
                 </div>
 
                 <div>
-                  <label className="block text-white/60 font-semibold mb-1">Report Delivery Time (Hours)</label>
+                  <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">Report Delivery Time (Hours)</label>
                   <Input
                     type="number"
                     min="1"
@@ -620,14 +620,14 @@ export default function LabCatalogPage() {
                   id="fasting"
                   checked={formFastingRequired}
                   onChange={(e) => setFormFastingRequired(e.target.checked)}
-                  className="rounded border-white/20 text-[#0D5C53] focus:ring-[#0D5C53] h-4 w-4 bg-white/[0.04]"
+                  className="rounded border-white/20 text-[#0D5C53] focus:ring-[#0D5C53] h-4 w-4 bg-slate-50/85 dark:bg-white/[0.04]"
                 />
-                <label htmlFor="fasting" className="text-white/80 font-medium">
+                <label htmlFor="fasting" className="text-slate-700 dark:text-white/80 font-medium">
                   Fasting Required (8-12 hours overnight)
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-white/[0.08]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200/85 dark:border-white/[0.08]">
                 <Button type="button" variant="outline" size="sm" onClick={() => setIsAddEditOpen(false)}>
                   Cancel
                 </Button>
@@ -643,32 +643,32 @@ export default function LabCatalogPage() {
       {/* Per-Test Pricing & Lab Mapping Drawer Modal */}
       {isPricingOpen && selectedTest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-5 text-xs text-white animate-in zoom-in-95 duration-150 my-8">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white animate-in zoom-in-95 duration-150 my-8">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <DollarSign className="h-4 w-4 text-emerald-400" />
                   Lab Pricing Mappings for '{selectedTest.name}'
                 </h3>
-                <p className="text-[11px] text-white/50 mt-0.5">Configure lab-specific pricing per partner diagnostic center</p>
+                <p className="text-[11px] text-slate-500 dark:text-white/50 mt-0.5">Configure lab-specific pricing per partner diagnostic center</p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setIsPricingOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsPricingOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             {/* Link New Lab Box */}
-            <form onSubmit={handleLinkLabMapping} className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-3">
-              <span className="font-semibold text-white block">Link New Partner Lab</span>
+            <form onSubmit={handleLinkLabMapping} className="p-3.5 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-3">
+              <span className="font-semibold text-slate-900 dark:text-white block">Link New Partner Lab</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <select
                   value={selectedLabToLink}
                   onChange={(e) => setSelectedLabToLink(e.target.value)}
-                  className="sm:col-span-2 h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                  className="sm:col-span-2 h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
                 >
-                  <option value="" className="bg-[#0D1117] text-white">-- Select Partner Lab --</option>
+                  <option value="" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">-- Select Partner Lab --</option>
                   {partnerLabs.map((lab) => (
-                    <option key={lab._id} value={lab._id} className="bg-[#0D1117] text-white">
+                    <option key={lab._id} value={lab._id} className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">
                       {lab.name} ({lab.city || 'Lab'})
                     </option>
                   ))}
@@ -698,7 +698,7 @@ export default function LabCatalogPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                  <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                     <tr>
                       <th className="px-4 py-2.5">Partner Lab</th>
                       <th className="px-4 py-2.5">City</th>
@@ -706,11 +706,11 @@ export default function LabCatalogPage() {
                       <th className="px-4 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.06] font-medium">
+                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                     {pricingMappings.map((m) => (
-                      <tr key={m.labId} className="hover:bg-white/[0.04]">
-                        <td className="px-4 py-3 font-semibold text-white">{m.labName}</td>
-                        <td className="px-4 py-3 text-white/50">{m.city}</td>
+                      <tr key={m.labId} className="hover:bg-slate-50/85 dark:bg-white/[0.04]">
+                        <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">{m.labName}</td>
+                        <td className="px-4 py-3 text-slate-500 dark:text-white/50">{m.city}</td>
                         <td className="px-4 py-3 font-bold text-emerald-400">{formatCurrency(m.price)}</td>
                         <td className="px-4 py-3 text-right">
                           <Button
@@ -729,7 +729,7 @@ export default function LabCatalogPage() {
               </div>
             )}
 
-            <div className="flex justify-end pt-2 border-t border-white/[0.08]">
+            <div className="flex justify-end pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
               <Button size="sm" onClick={() => setIsPricingOpen(false)}>
                 Done
               </Button>
@@ -741,27 +741,27 @@ export default function LabCatalogPage() {
       {/* Delete Test Modal Dialog */}
       {isDeleteOpen && selectedTest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#FF5A36] flex items-center gap-2">
                 <Trash2 className="h-4 w-4" />
                 Confirm Test Deletion
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsDeleteOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsDeleteOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
+            <div className="p-3.5 rounded-xl bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
               <p className="font-semibold">Warning: Removing '{selectedTest.name}'</p>
-              <p className="text-[11px] text-white/70">
+              <p className="text-[11px] text-slate-700 dark:text-white/70">
                 This will delete the test entry and remove pricing mappings across all {selectedTest.offeringLabsCount || 1} offering partner labs.
               </p>
             </div>
 
-            {actionError && <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">{actionError}</div>}
+            {actionError && <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">{actionError}</div>}
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.08]">
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
               <Button variant="outline" size="sm" onClick={() => setIsDeleteOpen(false)}>
                 Cancel
               </Button>

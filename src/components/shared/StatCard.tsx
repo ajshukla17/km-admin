@@ -1,29 +1,29 @@
+'use client';
+
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 export type StatCardType =
   | 'sos'
-  | 'emergency'
-  | 'critical'
-  | 'rose'
-  | 'appointments'
-  | 'calendar'
-  | 'verification'
-  | 'pending'
+  | 'emerald'
   | 'amber'
+  | 'info'
+  | 'brand'
+  | 'purple'
+  | 'cyan'
   | 'users'
-  | 'signups'
-  | 'people'
   | 'blue'
   | 'success'
-  | 'completed'
-  | 'paid'
-  | 'live'
-  | 'emerald'
-  | 'revenue'
-  | 'money'
-  | 'wallet';
+  | 'revenue';
+
+const ALIAS_MAP: Partial<Record<StatCardType, 'sos' | 'emerald' | 'amber' | 'info' | 'brand' | 'purple' | 'cyan'>> = {
+  users: 'info',
+  blue: 'info',
+  success: 'emerald',
+  revenue: 'brand',
+};
 
 interface StatCardProps {
   title: string;
@@ -39,6 +39,66 @@ interface StatCardProps {
   className?: string;
 }
 
+const STYLE_MAP: Record<
+  'sos' | 'emerald' | 'amber' | 'info' | 'brand' | 'purple' | 'cyan',
+  {
+    topBar: string;
+    iconBox: string;
+    glowBg: string;
+    badgeVariant: 'sos' | 'live' | 'warning' | 'info' | 'finance';
+  }
+> = {
+  sos: {
+    topBar: 'from-orange-500 via-[#FF5A36] to-rose-500',
+    iconBox:
+      'bg-orange-50 dark:bg-orange-500/15 text-[#FF5A36] border-orange-200/80 dark:border-orange-500/25',
+    glowBg: 'bg-orange-400/15',
+    badgeVariant: 'sos',
+  },
+  emerald: {
+    topBar: 'from-[#0D5C53] via-[#10B981] to-teal-400',
+    iconBox:
+      'bg-emerald-50 dark:bg-emerald-500/15 text-[#0D5C53] dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-500/25',
+    glowBg: 'bg-emerald-400/15',
+    badgeVariant: 'live',
+  },
+  brand: {
+    topBar: 'from-[#0D5C53] via-teal-500 to-cyan-500',
+    iconBox:
+      'bg-teal-50 dark:bg-teal-500/15 text-[#0D5C53] dark:text-teal-300 border-teal-200/80 dark:border-teal-500/25',
+    glowBg: 'bg-teal-400/15',
+    badgeVariant: 'finance',
+  },
+  amber: {
+    topBar: 'from-amber-400 via-amber-500 to-orange-400',
+    iconBox:
+      'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/25',
+    glowBg: 'bg-amber-400/15',
+    badgeVariant: 'warning',
+  },
+  info: {
+    topBar: 'from-sky-500 via-cyan-500 to-blue-500',
+    iconBox:
+      'bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-200/80 dark:border-sky-500/25',
+    glowBg: 'bg-sky-400/15',
+    badgeVariant: 'info',
+  },
+  cyan: {
+    topBar: 'from-cyan-500 via-sky-500 to-emerald-400',
+    iconBox:
+      'bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-200/80 dark:border-cyan-500/25',
+    glowBg: 'bg-cyan-400/15',
+    badgeVariant: 'info',
+  },
+  purple: {
+    topBar: 'from-indigo-500 via-violet-500 to-sky-400',
+    iconBox:
+      'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-500/25',
+    glowBg: 'bg-indigo-400/15',
+    badgeVariant: 'info',
+  },
+};
+
 export function StatCard({
   title,
   value,
@@ -49,105 +109,56 @@ export function StatCard({
   type,
   className,
 }: StatCardProps) {
-  const selectedType = (type || glowColor) as StatCardType;
-
-  const getTypeStyles = (t: StatCardType) => {
-    switch (t) {
-      case 'sos':
-      case 'emergency':
-      case 'critical':
-      case 'rose':
-        return {
-          iconBox: 'bg-[rgba(255,90,54,0.15)] text-[#FF5A36]',
-          badge: 'bg-[rgba(255,90,54,0.15)] text-[#FF5A36] border-[rgba(255,90,54,0.3)]',
-        };
-      case 'appointments':
-      case 'calendar':
-        return {
-          iconBox: 'bg-[rgba(13,92,83,0.2)] text-[#1A7A6F]',
-          badge: 'bg-[rgba(13,92,83,0.15)] text-[#1A7A6F] border-[rgba(13,92,83,0.3)]',
-        };
-      case 'verification':
-      case 'pending':
-      case 'amber':
-        return {
-          iconBox: 'bg-[rgba(245,158,11,0.15)] text-[#F59E0B]',
-          badge: 'bg-[rgba(245,158,11,0.15)] text-[#F59E0B] border-[rgba(245,158,11,0.3)]',
-        };
-      case 'users':
-      case 'signups':
-      case 'people':
-      case 'blue':
-        return {
-          iconBox: 'bg-[rgba(15,119,255,0.15)] text-[#0F77FF]',
-          badge: 'bg-[rgba(15,119,255,0.15)] text-[#0F77FF] border-[rgba(15,119,255,0.3)]',
-        };
-      case 'revenue':
-      case 'money':
-      case 'wallet':
-        return {
-          iconBox: 'bg-[rgba(13,92,83,0.2)] text-[#0D5C53]',
-          badge: 'bg-[rgba(13,92,83,0.15)] text-[#1A7A6F] border-[rgba(13,92,83,0.3)]',
-        };
-      case 'success':
-      case 'completed':
-      case 'paid':
-      case 'live':
-      case 'emerald':
-      default:
-        return {
-          iconBox: 'bg-[rgba(16,185,129,0.15)] text-[#10B981]',
-          badge: 'bg-[rgba(16,185,129,0.15)] text-[#10B981] border-[rgba(16,185,129,0.3)]',
-        };
-    }
-  };
-
-  const styles = getTypeStyles(selectedType);
+  const rawType = (type || glowColor) as StatCardType;
+  const canonicalType = ALIAS_MAP[rawType] ?? (rawType as keyof typeof STYLE_MAP);
+  const styles = STYLE_MAP[canonicalType] || STYLE_MAP.emerald;
 
   return (
     <Card
       className={cn(
-        'relative overflow-hidden transition-all duration-200 rounded-[14px] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,255,255,0.15)] group',
+        'group relative overflow-hidden p-5 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_rgba(13,92,83,0.16)] hover:border-emerald-500/30',
         className
       )}
     >
-      <CardContent className="p-5">
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-medium uppercase tracking-wider text-[rgba(255,255,255,0.5)]">
-            {title}
-          </p>
-          <div
-            className={cn(
-              'w-10 h-10 min-w-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105',
-              styles.iconBox
-            )}
-          >
-            <Icon className="h-5 w-5" />
-          </div>
-        </div>
+      {/* Top specular accent filament */}
+      <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r opacity-75 group-hover:opacity-100 transition-opacity', styles.topBar)} />
 
-        <div className="mt-4 flex items-baseline justify-between">
-          <span className="text-3xl font-bold tracking-tight text-white font-mono tabular-nums">
-            {typeof value === 'number' ? value.toLocaleString() : value}
-          </span>
-          {trend && (
-            <span
-              className={cn(
-                'rounded-full px-2.5 py-0.5 text-xs font-medium border',
-                styles.badge
-              )}
-            >
-              {trend.value}
-            </span>
+      {/* Subtle corner atmospheric glow */}
+      <div
+        aria-hidden="true"
+        className={cn('pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition-opacity', styles.glowBg)}
+      />
+
+      <div className="relative flex items-start justify-between gap-3">
+        <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">
+          {title}
+        </p>
+        <div
+          className={cn(
+            'h-10 w-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105',
+            styles.iconBox
           )}
+        >
+          <Icon className="h-5 w-5" />
         </div>
+      </div>
 
-        {description && (
-          <p className="mt-2 text-xs text-[rgba(255,255,255,0.4)] font-normal truncate">
-            {description}
-          </p>
+      <div className="relative mt-3 flex items-baseline justify-between gap-2">
+        <p className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">
+          {value}
+        </p>
+        {trend?.value && (
+          <Badge variant={styles.badgeVariant} className="shrink-0">
+            {trend.value}
+          </Badge>
         )}
-      </CardContent>
+      </div>
+
+      {description && (
+        <p className="relative mt-2 text-xs text-slate-500 dark:text-slate-400 leading-snug">
+          {description}
+        </p>
+      )}
     </Card>
   );
 }

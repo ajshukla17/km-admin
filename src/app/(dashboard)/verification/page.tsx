@@ -244,59 +244,59 @@ export default function VerificationPage() {
           onClick={() => setActiveTab('onboardings')}
           className={`p-4 rounded-[14px] border transition-all cursor-pointer ${
             activeTab === 'onboardings'
-              ? 'bg-white/[0.05] border-[rgba(13,92,83,0.4)] shadow-xs'
-              : 'bg-white/[0.03] border-white/[0.08] hover:border-white/[0.15]'
+              ? 'bg-slate-50/90 dark:bg-white/[0.05] border-[rgba(13,92,83,0.4)] shadow-xs'
+              : 'bg-slate-50/75 dark:bg-white/[0.03] border-slate-200/85 dark:border-white/[0.08] hover:border-white/[0.15]'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">New Onboarding Submissions</span>
-            <div className="w-10 h-10 rounded-xl bg-[rgba(245,158,11,0.15)] text-[#F59E0B] flex items-center justify-center">
+            <span className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">New Onboarding Submissions</span>
+            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-[#F59E0B] flex items-center justify-center">
               <UserCheck className="h-5 w-5" />
             </div>
           </div>
-          <p className="text-3xl font-bold font-mono tabular-nums text-white mt-2">{counts.newSubmissions}</p>
-          <p className="text-[11px] text-white/40 mt-1">Facilities awaiting initial KYC & licensing review</p>
+          <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-2">{counts.newSubmissions}</p>
+          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">Facilities awaiting initial KYC & licensing review</p>
         </div>
 
         <div
           onClick={() => setActiveTab('changes')}
           className={`p-4 rounded-[14px] border transition-all cursor-pointer ${
             activeTab === 'changes'
-              ? 'bg-white/[0.05] border-[rgba(13,92,83,0.4)] shadow-xs'
-              : 'bg-white/[0.03] border-white/[0.08] hover:border-white/[0.15]'
+              ? 'bg-slate-50/90 dark:bg-white/[0.05] border-[rgba(13,92,83,0.4)] shadow-xs'
+              : 'bg-slate-50/75 dark:bg-white/[0.03] border-slate-200/85 dark:border-white/[0.08] hover:border-white/[0.15]'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">Pending Field Change Requests</span>
-            <div className="w-10 h-10 rounded-xl bg-[rgba(15,119,255,0.15)] text-[#0F77FF] flex items-center justify-center">
+            <span className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">Pending Field Change Requests</span>
+            <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-[#0F77FF] flex items-center justify-center">
               <GitPullRequest className="h-5 w-5" />
             </div>
           </div>
-          <p className="text-3xl font-bold font-mono tabular-nums text-white mt-2">{counts.pendingFieldChanges}</p>
-          <p className="text-[11px] text-white/40 mt-1">Active facilities with modified legal documents or reg numbers</p>
+          <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-2">{counts.pendingFieldChanges}</p>
+          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">Active facilities with modified legal documents or reg numbers</p>
         </div>
 
-        <div className="p-4 rounded-[14px] border bg-white/[0.03] border-white/[0.08]">
+        <div className="p-4 rounded-[14px] border bg-slate-50/75 dark:bg-white/[0.03] border-slate-200/85 dark:border-white/[0.08]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">Total Actionable Tasks</span>
-            <div className="w-10 h-10 rounded-xl bg-[rgba(16,185,129,0.15)] text-[#10B981] flex items-center justify-center">
+            <span className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">Total Actionable Tasks</span>
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-[#10B981] flex items-center justify-center">
               <ShieldCheck className="h-5 w-5" />
             </div>
           </div>
-          <p className="text-3xl font-bold font-mono tabular-nums text-white mt-2">{counts.total}</p>
-          <p className="text-[11px] text-white/40 mt-1">Requires Operations verification sign-off</p>
+          <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-2">{counts.total}</p>
+          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">Requires Operations verification sign-off</p>
         </div>
       </div>
 
       {/* Main Mode Navigation Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.08] text-xs">
+        <div className="flex items-center gap-1 bg-slate-50/85 dark:bg-white/[0.04] p-1 rounded-xl border border-slate-200/85 dark:border-white/[0.08] text-xs">
           <button
             onClick={() => setActiveTab('onboardings')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-all ${
               activeTab === 'onboardings'
-                ? 'bg-[rgba(13,92,83,0.3)] text-white border border-[#0D5C53]'
-                : 'text-white/50 hover:text-white'
+                ? 'bg-[#0D5C53] text-white shadow-xs border border-[#0D5C53]'
+                : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
             }`}
           >
             <UserCheck className="h-3.5 w-3.5" />
@@ -307,8 +307,8 @@ export default function VerificationPage() {
             onClick={() => setActiveTab('changes')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-all ${
               activeTab === 'changes'
-                ? 'bg-[rgba(13,92,83,0.3)] text-white border border-[#0D5C53]'
-                : 'text-white/50 hover:text-white'
+                ? 'bg-[#0D5C53] text-white shadow-xs border border-[#0D5C53]'
+                : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
             }`}
           >
             <GitPullRequest className="h-3.5 w-3.5" />
@@ -319,7 +319,7 @@ export default function VerificationPage() {
         {/* Search & Refresh */}
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/40" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500 dark:text-white/40" />
             <Input
               type="text"
               placeholder="Search hospital name, city, phone..."
@@ -353,15 +353,15 @@ export default function VerificationPage() {
               </div>
 
               {/* Sub-Filter (Pending Review vs Changes Requested) */}
-              <div className="flex items-center gap-1 bg-white/[0.04] p-0.5 rounded-lg border border-white/[0.08] text-[11px]">
+              <div className="flex items-center gap-1 bg-slate-50/85 dark:bg-white/[0.04] p-0.5 rounded-lg border border-slate-200/85 dark:border-white/[0.08] text-[11px]">
                 {(['all', 'pending_review', 'changes_requested'] as const).map((filterKey) => (
                   <button
                     key={filterKey}
                     onClick={() => setStatusSubFilter(filterKey)}
                     className={`px-2.5 py-1 rounded-md font-semibold transition ${
                       statusSubFilter === filterKey
-                        ? 'bg-white/[0.1] text-white shadow-xs'
-                        : 'text-white/50 hover:text-white'
+                        ? 'bg-white dark:bg-white/[0.1] border border-slate-200/80 dark:border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-xs'
+                        : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
                     }`}
                   >
                     {filterKey === 'all' ? 'All' : filterKey === 'pending_review' ? 'Pending Review' : 'Changes Requested'}
@@ -375,30 +375,30 @@ export default function VerificationPage() {
             {loading ? (
               <div className="py-12 text-center space-y-3">
                 <Loader2 className="h-8 w-8 text-amber-500 animate-spin mx-auto" />
-                <p className="text-xs text-white/40 font-medium">Fetching hospital onboarding queue from backend...</p>
+                <p className="text-xs text-slate-500 dark:text-white/40 font-medium">Fetching hospital onboarding queue from backend...</p>
               </div>
             ) : filteredOnboardings.length === 0 ? (
-              <div className="py-12 text-center space-y-2 border border-dashed border-white/[0.08] rounded-xl bg-white/[0.02]">
-                <Building2 className="h-10 w-10 text-white/40 mx-auto" />
-                <p className="text-sm font-bold text-white">No onboarding applications pending review</p>
-                <p className="text-xs text-white/40">All submitted hospital onboarding applications have been verified or resolved.</p>
+              <div className="py-12 text-center space-y-2 border border-dashed border-slate-200/85 dark:border-white/[0.08] rounded-xl bg-slate-50/60 dark:bg-white/[0.02]">
+                <Building2 className="h-10 w-10 text-slate-500 dark:text-white/40 mx-auto" />
+                <p className="text-sm font-bold text-slate-900 dark:text-white">No onboarding applications pending review</p>
+                <p className="text-xs text-slate-500 dark:text-white/40">All submitted hospital onboarding applications have been verified or resolved.</p>
               </div>
             ) : (
               filteredOnboardings.map((h) => (
                 <div
                   key={h._id}
-                  className="p-5 rounded-xl border border-white/[0.08] bg-white/[0.03] space-y-4 hover:border-white/[0.15] transition"
+                  className="p-5 rounded-xl border border-slate-200/85 dark:border-white/[0.08] bg-slate-50/75 dark:bg-white/[0.03] space-y-4 hover:border-white/[0.15] transition"
                 >
                   {/* Top Bar: Title, Status, and Action Buttons */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2.5">
-                        <h3 className="font-bold text-white text-base">{h.name}</h3>
+                        <h3 className="font-bold text-slate-900 dark:text-white text-base">{h.name}</h3>
                         {getStatusBadge(h.status)}
                         <Badge variant="outline" className="text-[10px]">{h.type}</Badge>
                       </div>
-                      <p className="text-xs text-white/50 flex items-center gap-3">
-                        <span>Reg No: <strong className="text-white/80 font-mono">{h.registrationNumber || 'N/A'}</strong></span>
+                      <p className="text-xs text-slate-500 dark:text-white/50 flex items-center gap-3">
+                        <span>Reg No: <strong className="text-slate-700 dark:text-white/80 font-mono">{h.registrationNumber || 'N/A'}</strong></span>
                         <span>•</span>
                         <span>Submitted: {new Date(h.updatedAt).toLocaleDateString()}</span>
                       </p>
@@ -447,32 +447,32 @@ export default function VerificationPage() {
 
                   {/* Profile Details Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
-                      <p className="text-white/50 font-medium flex items-center gap-1">
+                    <div className="p-3 rounded-lg bg-slate-50/60 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/[0.06] space-y-1">
+                      <p className="text-slate-500 dark:text-white/50 font-medium flex items-center gap-1">
                         <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
                         Contact Person & Comms
                       </p>
-                      <p className="font-semibold text-white">{h.contactPerson}</p>
-                      <p className="text-white/50 font-mono flex items-center gap-1">
+                      <p className="font-semibold text-slate-900 dark:text-white">{h.contactPerson}</p>
+                      <p className="text-slate-500 dark:text-white/50 font-mono flex items-center gap-1">
                         <Phone className="h-3 w-3" /> {h.phone}
                       </p>
                       {h.email && (
-                        <p className="text-white/50 font-mono flex items-center gap-1 truncate">
+                        <p className="text-slate-500 dark:text-white/50 font-mono flex items-center gap-1 truncate">
                           <Mail className="h-3 w-3" /> {h.email}
                         </p>
                       )}
                     </div>
 
-                    <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
-                      <p className="text-white/50 font-medium flex items-center gap-1">
+                    <div className="p-3 rounded-lg bg-slate-50/60 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/[0.06] space-y-1">
+                      <p className="text-slate-500 dark:text-white/50 font-medium flex items-center gap-1">
                         <Bed className="h-3.5 w-3.5 text-emerald-400" />
                         Capacity & Emergency Fleet
                       </p>
-                      <p className="text-white/70">
-                        Beds: <strong className="text-white">{h.bedCount || 0}</strong> | ICU Beds: <strong className="text-white">{h.icuBeds || 0}</strong>
+                      <p className="text-slate-700 dark:text-white/70">
+                        Beds: <strong className="text-slate-900 dark:text-white">{h.bedCount || 0}</strong> | ICU Beds: <strong className="text-slate-900 dark:text-white">{h.icuBeds || 0}</strong>
                       </p>
-                      <p className="text-white/70">
-                        Ambulances: <strong className="text-white">{h.ambulanceCount || 0}</strong>
+                      <p className="text-slate-700 dark:text-white/70">
+                        Ambulances: <strong className="text-slate-900 dark:text-white">{h.ambulanceCount || 0}</strong>
                       </p>
                       <div className="flex gap-2 pt-0.5">
                         {h.emergencyAvailable && <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-[10px]">24/7 Trauma Unit</span>}
@@ -480,12 +480,12 @@ export default function VerificationPage() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
-                      <p className="text-white/50 font-medium flex items-center gap-1">
+                    <div className="p-3 rounded-lg bg-slate-50/60 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/[0.06] space-y-1">
+                      <p className="text-slate-500 dark:text-white/50 font-medium flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5 text-emerald-400" />
                         Address & Location
                       </p>
-                      <p className="text-white/70 line-clamp-2">
+                      <p className="text-slate-700 dark:text-white/70 line-clamp-2">
                         {[h.address?.line1, h.address?.city, h.address?.state, h.address?.pincode].filter(Boolean).join(', ') || 'No address details'}
                       </p>
                       {h.location?.coordinates && (
@@ -497,13 +497,13 @@ export default function VerificationPage() {
                   </div>
 
                   {/* Attached Legal Documents */}
-                  <div className="p-3.5 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-2">
+                  <div className="p-3.5 rounded-lg bg-slate-50/60 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/[0.06] space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-white/80 flex items-center gap-1.5">
+                      <p className="text-xs font-semibold text-slate-700 dark:text-white/80 flex items-center gap-1.5">
                         <FileText className="h-3.5 w-3.5 text-emerald-400" />
                         Attached Legal Certificates & Licensing:
                       </p>
-                      <span className="text-[11px] text-white/40 font-mono">Click document to inspect</span>
+                      <span className="text-[11px] text-slate-500 dark:text-white/40 font-mono">Click document to inspect</span>
                     </div>
 
                     <div className="flex flex-wrap gap-2 text-xs">
@@ -526,8 +526,8 @@ export default function VerificationPage() {
                             View {doc.label}
                           </Button>
                         ) : (
-                          <span key={doc.label} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.08] text-white/40 text-xs">
-                            {doc.label}: <em className="text-white/30">Not attached</em>
+                          <span key={doc.label} className="px-2.5 py-1 rounded bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] text-slate-500 dark:text-white/40 text-xs">
+                            {doc.label}: <em className="text-slate-400 dark:text-white/30">Not attached</em>
                           </span>
                         )
                       )}
@@ -536,7 +536,7 @@ export default function VerificationPage() {
 
                   {/* Rejection / Changes Requested Note if present */}
                   {h.rejectionReason && (
-                    <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-xs text-[#FF5A36]">
+                    <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-xs text-[#FF5A36]">
                       <strong>Current Ops Note:</strong> {h.rejectionReason}
                     </div>
                   )}
@@ -578,17 +578,17 @@ export default function VerificationPage() {
               filteredChanges.map((h) => (
                 <div
                   key={h._id}
-                  className="p-5 rounded-xl border border-white/[0.08] bg-white/[0.03] space-y-4 shadow-2xs hover:border-white/[0.15] transition"
+                  className="p-5 rounded-xl border border-slate-200/85 dark:border-white/[0.08] bg-slate-50/75 dark:bg-white/[0.03] space-y-4 shadow-2xs hover:border-white/[0.15] transition"
                 >
                   {/* Top Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2.5">
-                        <h3 className="font-bold text-white text-base">{h.name}</h3>
-                        <Badge className="bg-[rgba(15,119,255,0.15)] text-[#0F77FF] border border-[rgba(15,119,255,0.3)]">Edits Pending Ops Sign-off</Badge>
+                        <h3 className="font-bold text-slate-900 dark:text-white text-base">{h.name}</h3>
+                        <Badge className="bg-sky-50 dark:bg-sky-500/15 text-[#0F77FF] border border-[rgba(15,119,255,0.3)]">Edits Pending Ops Sign-off</Badge>
                         <Badge variant="outline" className="text-[10px]">{h.type}</Badge>
                       </div>
-                      <p className="text-xs text-white/50">
+                      <p className="text-xs text-slate-500 dark:text-white/50">
                         Live Facility Status: <strong className="text-emerald-400">ACTIVE</strong> • Requested at: {h.pendingChanges?.submittedAt ? new Date(h.pendingChanges.submittedAt).toLocaleString() : 'Recent'}
                       </p>
                     </div>
@@ -623,20 +623,20 @@ export default function VerificationPage() {
                   {/* Delta Comparison Box */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     {/* Left: Current Live Values */}
-                    <div className="p-3.5 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-2">
-                      <p className="font-bold text-white flex items-center gap-1.5 text-xs border-b border-white/[0.06] pb-1.5">
-                        <Building2 className="h-3.5 w-3.5 text-white/40" />
+                    <div className="p-3.5 rounded-lg bg-slate-50/60 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/[0.06] space-y-2">
+                      <p className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-xs border-b border-slate-200/70 dark:border-white/[0.06] pb-1.5">
+                        <Building2 className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                         Current Live Values
                       </p>
                       <div className="space-y-1.5">
-                        <p className="text-white/50">
+                        <p className="text-slate-500 dark:text-white/50">
                           Registration No:{' '}
-                          <strong className="text-white font-mono">
+                          <strong className="text-slate-900 dark:text-white font-mono">
                             {h.registrationNumber || 'None'}
                           </strong>
                         </p>
                         <div className="space-y-1 pt-1">
-                          <p className="text-white/70 font-semibold">Active Legal Documents:</p>
+                          <p className="text-slate-700 dark:text-white/70 font-semibold">Active Legal Documents:</p>
                           <div className="flex flex-wrap gap-1.5">
                             {[
                               { label: 'Reg Cert', url: h.documents?.registrationCertificate },
@@ -649,12 +649,12 @@ export default function VerificationPage() {
                                   key={doc.label}
                                   type="button"
                                   onClick={() => setPreviewDoc({ title: `Live: ${h.name} — ${doc.label}`, url: doc.url! })}
-                                  className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] text-white/70 hover:text-white text-[10px] font-medium transition"
+                                  className="px-2 py-0.5 rounded bg-slate-50/85 dark:bg-white/[0.04] border border-slate-200/85 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white text-[10px] font-medium transition"
                                 >
                                   {doc.label} (Live)
                                 </button>
                               ) : (
-                                <span key={doc.label} className="text-[10px] text-white/40">
+                                <span key={doc.label} className="text-[10px] text-slate-500 dark:text-white/40">
                                   {doc.label}: N/A
                                 </span>
                               )
@@ -665,20 +665,20 @@ export default function VerificationPage() {
                     </div>
 
                     {/* Right: Newly Submitted Pending Changes */}
-                    <div className="p-3.5 rounded-lg bg-[rgba(15,119,255,0.05)] border border-[rgba(15,119,255,0.2)] space-y-2">
+                    <div className="p-3.5 rounded-lg bg-sky-50/70 dark:bg-sky-500/10 border border-[rgba(15,119,255,0.2)] space-y-2">
                       <p className="font-bold text-[#0F77FF] flex items-center gap-1.5 text-xs border-b border-[rgba(15,119,255,0.15)] pb-1.5">
                         <Sparkles className="h-3.5 w-3.5 text-[#0F77FF]" />
                         Proposed Changes Awaiting Sign-off
                       </p>
                       <div className="space-y-1.5">
-                        <p className="text-white/70">
+                        <p className="text-slate-700 dark:text-white/70">
                           Proposed Reg No:{' '}
-                          <strong className="text-white font-mono">
+                          <strong className="text-slate-900 dark:text-white font-mono">
                             {h.pendingChanges?.registrationNumber || h.registrationNumber || 'Unchanged'}
                           </strong>
                         </p>
                         <div className="space-y-1 pt-1">
-                          <p className="text-white/80 font-semibold">Newly Uploaded Documents:</p>
+                          <p className="text-slate-700 dark:text-white/80 font-semibold">Newly Uploaded Documents:</p>
                           <div className="flex flex-wrap gap-1.5">
                             {[
                               { label: 'New Reg Cert', url: h.pendingChanges?.documents?.registrationCertificate },
@@ -714,8 +714,8 @@ export default function VerificationPage() {
       {/* ───────────────────────────────────────────────────────────────────────── */}
       {activeReasonModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl text-white animate-in fade-in-80 duration-150">
-            <h3 className="font-bold text-base text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl text-slate-900 dark:text-white animate-in fade-in-80 duration-150">
+            <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
               {activeReasonModal.type === 'reject_onboarding' && (
                 <>
                   <XCircle className="h-5 w-5 text-[#FF5A36]" /> Reject Onboarding: {activeReasonModal.hospitalName}
@@ -733,7 +733,7 @@ export default function VerificationPage() {
               )}
             </h3>
 
-            <p className="text-xs text-white/50">
+            <p className="text-xs text-slate-500 dark:text-white/50">
               {activeReasonModal.type === 'reject_onboarding' &&
                 'Please explain why this hospital onboarding submission is being rejected. This reason will be dispatched via real-time Ops notification to the hospital admin.'}
               {activeReasonModal.type === 'request_changes' &&
@@ -743,19 +743,19 @@ export default function VerificationPage() {
             </p>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-white/70">Operational Reason / Feedback *</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-white/70">Operational Reason / Feedback *</label>
               <textarea
                 rows={3}
                 placeholder="e.g. Clinical Establishment License is illegible; please upload clear PDF scan."
                 value={reasonText}
                 onChange={(e) => setReasonText(e.target.value)}
-                className="w-full text-xs p-2.5 rounded-lg border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30 focus:outline-none focus:border-[#0D5C53]"
+                className="w-full text-xs p-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30 focus:outline-none focus:border-[#0D5C53]"
               />
             </div>
 
             {modalError && <p className="text-xs text-[#FF5A36] font-semibold">{modalError}</p>}
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.08]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/85 dark:border-white/[0.08]">
               <Button
                 type="button"
                 variant="outline"
@@ -787,19 +787,19 @@ export default function VerificationPage() {
       {/* ───────────────────────────────────────────────────────────────────────── */}
       {previewDoc && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden text-white">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden text-slate-900 dark:text-white">
             {/* Modal Header */}
-            <div className="p-4 border-b border-white/[0.08] flex items-center justify-between bg-[#040706]">
+            <div className="p-4 border-b border-slate-200/85 dark:border-white/[0.08] flex items-center justify-between bg-slate-50/90 dark:bg-[#070B0D]">
               <div className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-emerald-400" />
-                <h3 className="font-bold text-sm text-white">{previewDoc.title}</h3>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">{previewDoc.title}</h3>
               </div>
               <div className="flex items-center gap-2">
                 <a
                   href={previewDoc.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-xs font-semibold text-white inline-flex items-center gap-1 transition"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100/90 dark:bg-white/[0.06] hover:bg-white dark:bg-white/[0.1] border border-slate-200/80 dark:border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-900 dark:text-white inline-flex items-center gap-1 transition"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Open in New Tab
@@ -807,7 +807,7 @@ export default function VerificationPage() {
                 <button
                   type="button"
                   onClick={() => setPreviewDoc(null)}
-                  className="p-1.5 rounded-lg hover:bg-white/[0.06] text-white/50 hover:text-white transition"
+                  className="p-1.5 rounded-lg hover:bg-slate-100/90 dark:bg-white/[0.06] text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -815,12 +815,12 @@ export default function VerificationPage() {
             </div>
 
             {/* Modal Body: Document Render */}
-            <div className="flex-1 bg-[#070709] p-4 flex items-center justify-center overflow-auto">
+            <div className="flex-1 bg-slate-50 dark:bg-[#070B0D] p-4 flex items-center justify-center overflow-auto">
               {previewDoc.url.toLowerCase().endsWith('.pdf') ? (
                 <iframe
                   src={previewDoc.url}
                   title={previewDoc.title}
-                  className="w-full h-full rounded-lg border border-white/[0.08] bg-white"
+                  className="w-full h-full rounded-lg border border-slate-200/85 dark:border-white/[0.08] bg-white"
                 />
               ) : (
                 <img

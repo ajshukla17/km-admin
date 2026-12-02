@@ -269,65 +269,65 @@ export default function PatientEnquiriesPage() {
       {/* KPI Stats Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total */}
-        <div className="p-4 rounded-[14px] bg-white/[0.03] border border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
+        <div className="p-4 rounded-[14px] bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">
               Total Enquiries
             </p>
-            <h3 className="text-3xl font-bold font-mono tabular-nums text-white mt-1">
+            <h3 className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
               {counts.total}
             </h3>
-            <p className="text-[11px] text-white/40 mt-0.5">Across web touchpoints</p>
+            <p className="text-[11px] text-slate-500 dark:text-white/40 mt-0.5">Across web touchpoints</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[rgba(15,119,255,0.15)] flex items-center justify-center text-[#0F77FF]">
+          <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/15 flex items-center justify-center text-[#0F77FF]">
             <FileText className="w-5 h-5" />
           </div>
         </div>
 
         {/* Card 2: Pending Action */}
-        <div className="p-4 rounded-[14px] bg-white/[0.03] border border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
+        <div className="p-4 rounded-[14px] bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">
               Pending Callback
             </p>
-            <h3 className="text-3xl font-bold font-mono tabular-nums text-white mt-1">
+            <h3 className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
               {counts.pending}
             </h3>
             <p className="text-[11px] text-amber-400 mt-0.5">Needs immediate response</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[rgba(245,158,11,0.15)] flex items-center justify-center text-[#F59E0B]">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 flex items-center justify-center text-[#F59E0B]">
             <Clock className="w-5 h-5 animate-pulse" />
           </div>
         </div>
 
         {/* Card 3: Emergency Ambulances */}
-        <div className="p-4 rounded-[14px] bg-white/[0.03] border border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
+        <div className="p-4 rounded-[14px] bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">
               Urgent Emergencies
             </p>
-            <h3 className="text-3xl font-bold font-mono tabular-nums text-white mt-1">
+            <h3 className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
               {counts.emergencyActive}
             </h3>
             <p className="text-[11px] text-[#FF5A36] mt-0.5">SOS ambulance requests</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[rgba(255,90,54,0.15)] flex items-center justify-center text-[#FF5A36]">
+          <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 flex items-center justify-center text-[#FF5A36]">
             <Ambulance className="w-5 h-5 animate-bounce" />
           </div>
         </div>
 
         {/* Card 4: Resolved */}
-        <div className="p-4 rounded-[14px] bg-white/[0.03] border border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
+        <div className="p-4 rounded-[14px] bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] hover:border-white/[0.15] transition-all flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider">
               Resolved &amp; Booked
             </p>
-            <h3 className="text-3xl font-bold font-mono tabular-nums text-white mt-1">
+            <h3 className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
               {counts.resolved + counts.contacted}
             </h3>
             <p className="text-[11px] text-emerald-400 mt-0.5">Contacted or finalized</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[rgba(16,185,129,0.15)] flex items-center justify-center text-[#10B981]">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 flex items-center justify-center text-[#10B981]">
             <CheckCircle2 className="w-5 h-5" />
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function PatientEnquiriesPage() {
           <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
             {/* Search Input */}
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-white/40 absolute left-3 top-3" />
+              <Search className="w-4 h-4 text-slate-500 dark:text-white/40 absolute left-3 top-3" />
               <Input
                 placeholder="Search phone, ID or message..."
                 value={search}
@@ -353,7 +353,7 @@ export default function PatientEnquiriesPage() {
 
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto scrollbar-none pb-1 sm:pb-0">
-              <span className="text-xs font-semibold text-white/50 mr-1">Category:</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-white/50 mr-1">Category:</span>
               {[
                 { id: 'all', label: 'All' },
                 { id: 'doctor', label: 'Doctor' },
@@ -368,8 +368,8 @@ export default function PatientEnquiriesPage() {
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                     categoryFilter === c.id
-                      ? 'bg-[rgba(13,92,83,0.3)] text-white border border-[#0D5C53]'
-                      : 'bg-white/[0.04] text-white/50 border border-white/[0.08] hover:text-white'
+                      ? 'bg-[#0D5C53] text-white shadow-xs border border-[#0D5C53]'
+                      : 'bg-slate-50/85 dark:bg-white/[0.04] text-slate-500 dark:text-white/50 border border-slate-200/85 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
                   }`}
                 >
                   {c.label}
@@ -379,8 +379,8 @@ export default function PatientEnquiriesPage() {
           </div>
 
           {/* Status Tabs */}
-          <div className="flex items-center gap-2 border-t border-white/[0.06] pt-3 overflow-x-auto">
-            <span className="text-xs font-semibold text-white/50 mr-1">Status:</span>
+          <div className="flex items-center gap-2 border-t border-slate-200/70 dark:border-white/[0.06] pt-3 overflow-x-auto">
+            <span className="text-xs font-semibold text-slate-500 dark:text-white/50 mr-1">Status:</span>
             {[
               { id: 'all', label: 'All Statuses' },
               { id: 'pending', label: 'Pending' },
@@ -397,7 +397,7 @@ export default function PatientEnquiriesPage() {
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
                   statusFilter === s.id
                     ? 'bg-[#0D5C53] text-white shadow-xs'
-                    : 'bg-white/[0.04] text-white/50 border border-white/[0.08] hover:text-white'
+                    : 'bg-slate-50/85 dark:bg-white/[0.04] text-slate-500 dark:text-white/50 border border-slate-200/85 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
                 }`}
               >
                 <span>{s.label}</span>
@@ -448,9 +448,9 @@ export default function PatientEnquiriesPage() {
                 return (
                   <div
                     key={enquiry._id}
-                    className={`p-4 sm:p-5 transition hover:bg-white/[0.04] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 ${
+                    className={`p-4 sm:p-5 transition hover:bg-slate-50/85 dark:bg-white/[0.04] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 ${
                       isEmergency && enquiry.status === 'pending'
-                        ? 'bg-[rgba(255,90,54,0.08)] border-l-4 border-l-[#FF5A36]'
+                        ? 'bg-rose-50/80 dark:bg-rose-500/10 border-l-4 border-l-[#FF5A36]'
                         : ''
                     }`}
                   >
@@ -458,7 +458,7 @@ export default function PatientEnquiriesPage() {
                     <div className="space-y-2 flex-1 min-w-0">
                       <div className="flex items-center gap-2.5 flex-wrap">
                         {/* Reference Badge */}
-                        <span className="font-mono text-xs font-bold text-white px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08]">
+                        <span className="font-mono text-xs font-bold text-slate-900 dark:text-white px-2 py-0.5 rounded bg-slate-50/90 dark:bg-white/[0.05] border border-slate-200/85 dark:border-white/[0.08]">
                           {enquiry.referenceId}
                         </span>
 
@@ -469,32 +469,32 @@ export default function PatientEnquiriesPage() {
                         {getStatusBadge(enquiry.status)}
 
                         {/* Time */}
-                        <span className="text-[11px] text-white/40 flex items-center gap-1">
+                        <span className="text-[11px] text-slate-500 dark:text-white/40 flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
                           {formatDate(enquiry.createdAt)}
                         </span>
                       </div>
 
                       {/* Patient Message */}
-                      <p className="text-xs sm:text-sm text-white font-medium leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-900 dark:text-white font-medium leading-relaxed">
                         &ldquo;{enquiry.enquiry}&rdquo;
                       </p>
 
                       {/* Staff Notes Preview if present */}
                       {enquiry.notes && (
-                        <div className="inline-flex items-center gap-1.5 text-[11px] text-white/60 bg-white/[0.03] px-2.5 py-1 rounded-lg border border-white/[0.08]">
-                          <FileText className="w-3 h-3 text-white/40" />
-                          <span className="font-semibold text-white/80">Note:</span>
+                        <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-white/60 bg-slate-50/75 dark:bg-white/[0.03] px-2.5 py-1 rounded-lg border border-slate-200/85 dark:border-white/[0.08]">
+                          <FileText className="w-3 h-3 text-slate-500 dark:text-white/40" />
+                          <span className="font-semibold text-slate-700 dark:text-white/80">Note:</span>
                           <span className="truncate max-w-md">{enquiry.notes}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Right Patient Phone Actions & Status Changer */}
-                    <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2.5 shrink-0 w-full lg:w-auto pt-2 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
+                    <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2.5 shrink-0 w-full lg:w-auto pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-200/70 dark:border-white/[0.06]">
                       {/* Phone & Instant Call / WhatsApp Buttons */}
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-mono font-bold text-white px-2 py-1 bg-white/[0.05] border border-white/[0.08] rounded-lg">
+                        <span className="text-xs font-mono font-bold text-slate-900 dark:text-white px-2 py-1 bg-slate-50/90 dark:bg-white/[0.05] border border-slate-200/85 dark:border-white/[0.08] rounded-lg">
                           {enquiry.phone}
                         </span>
 
@@ -502,7 +502,7 @@ export default function PatientEnquiriesPage() {
                         <a
                           href={`tel:${cleanPhone}`}
                           title="Call patient"
-                          className="p-1.5 rounded-lg bg-[rgba(13,92,83,0.2)] hover:bg-[rgba(13,92,83,0.35)] text-emerald-400 border border-[rgba(13,92,83,0.4)] transition"
+                          className="p-1.5 rounded-lg bg-emerald-50 dark:bg-[rgba(13,92,83,0.25)] hover:bg-[rgba(13,92,83,0.35)] text-emerald-400 border border-[rgba(13,92,83,0.4)] transition"
                         >
                           <Phone className="w-3.5 h-3.5" />
                         </a>
@@ -515,7 +515,7 @@ export default function PatientEnquiriesPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Open WhatsApp chat"
-                          className="p-1.5 rounded-lg bg-[rgba(16,185,129,0.15)] hover:bg-[rgba(16,185,129,0.25)] text-emerald-400 border border-[rgba(16,185,129,0.3)] transition"
+                          className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 hover:bg-[rgba(16,185,129,0.25)] text-emerald-400 border border-[rgba(16,185,129,0.3)] transition"
                         >
                           <MessageCircle className="w-3.5 h-3.5" />
                         </a>
@@ -527,12 +527,12 @@ export default function PatientEnquiriesPage() {
                           value={enquiry.status}
                           disabled={actionLoadingId === enquiry._id}
                           onChange={(e) => handleStatusChange(enquiry, e.target.value as EnquiryStatus)}
-                          className="text-xs rounded-lg border border-white/10 bg-[#0D1117] text-white px-2.5 py-1 focus:outline-none focus:border-[#0D5C53]"
+                          className="text-xs rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-2.5 py-1 focus:outline-none focus:border-[#0D5C53]"
                         >
-                          <option value="pending" className="bg-[#0D1117] text-white">Pending</option>
-                          <option value="in_progress" className="bg-[#0D1117] text-white">In Progress</option>
-                          <option value="contacted" className="bg-[#0D1117] text-white">Contacted</option>
-                          <option value="resolved" className="bg-[#0D1117] text-white">Resolved</option>
+                          <option value="pending" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Pending</option>
+                          <option value="in_progress" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">In Progress</option>
+                          <option value="contacted" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Contacted</option>
+                          <option value="resolved" className="bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white">Resolved</option>
                         </select>
 
                         <Button
@@ -550,7 +550,7 @@ export default function PatientEnquiriesPage() {
                           size="sm"
                           onClick={() => handleDelete(enquiry._id)}
                           disabled={actionLoadingId === enquiry._id}
-                          className="h-7 text-xs px-2 text-white/40 hover:text-[#FF5A36]"
+                          className="h-7 text-xs px-2 text-slate-500 dark:text-white/40 hover:text-[#FF5A36]"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>
@@ -567,23 +567,23 @@ export default function PatientEnquiriesPage() {
       {/* DETAIL & STAFF NOTES MODAL */}
       {detailModalOpen && selectedEnquiry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg bg-[#0D1117] rounded-2xl shadow-2xl border border-white/[0.12] overflow-hidden text-white">
+          <div className="relative w-full max-w-lg bg-white dark:bg-[#0E1518] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/[0.12] overflow-hidden text-slate-900 dark:text-white">
             {/* Modal Header */}
-            <div className="p-5 border-b border-white/[0.08] flex items-center justify-between">
+            <div className="p-5 border-b border-slate-200/85 dark:border-white/[0.08] flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold bg-white/[0.05] border border-white/[0.08] px-2 py-0.5 rounded text-white">
+                  <span className="font-mono text-xs font-bold bg-slate-50/90 dark:bg-white/[0.05] border border-slate-200/85 dark:border-white/[0.08] px-2 py-0.5 rounded text-slate-900 dark:text-white">
                     {selectedEnquiry.referenceId}
                   </span>
                   {getCategoryBadge(selectedEnquiry.category)}
                 </div>
-                <h3 className="text-base font-bold text-white mt-1">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1">
                   Enquiry Details &amp; Coordinator Actions
                 </h3>
               </div>
               <button
                 onClick={() => setDetailModalOpen(false)}
-                className="p-1 rounded-full text-white/40 hover:text-white hover:bg-white/[0.06] transition"
+                className="p-1 rounded-full text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100/90 dark:bg-white/[0.06] transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -592,25 +592,25 @@ export default function PatientEnquiriesPage() {
             {/* Modal Body */}
             <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
               {/* Patient Message */}
-              <div className="bg-white/[0.03] p-4 rounded-xl border border-white/[0.08] space-y-1.5">
-                <p className="text-xs font-bold text-white/40 uppercase tracking-wide">
+              <div className="bg-slate-50/75 dark:bg-white/[0.03] p-4 rounded-xl border border-slate-200/85 dark:border-white/[0.08] space-y-1.5">
+                <p className="text-xs font-bold text-slate-500 dark:text-white/40 uppercase tracking-wide">
                   Patient Requirement
                 </p>
-                <p className="text-sm font-semibold text-white leading-relaxed">
+                <p className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
                   &ldquo;{selectedEnquiry.enquiry}&rdquo;
                 </p>
-                <p className="text-[11px] text-white/40 pt-1">
+                <p className="text-[11px] text-slate-500 dark:text-white/40 pt-1">
                   Received on {formatDate(selectedEnquiry.createdAt)}
                 </p>
               </div>
 
               {/* Direct Reach Out Bar */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[rgba(13,92,83,0.15)] border border-[rgba(13,92,83,0.3)]">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-emerald-50/80 dark:bg-[rgba(13,92,83,0.2)] border border-[rgba(13,92,83,0.3)]">
                 <div>
                   <p className="text-[11px] font-semibold text-emerald-300">
                     Patient Contact Number
                   </p>
-                  <p className="text-sm font-bold font-mono text-white">
+                  <p className="text-sm font-bold font-mono text-slate-900 dark:text-white">
                     {selectedEnquiry.phone}
                   </p>
                 </div>
@@ -631,7 +631,7 @@ export default function PatientEnquiriesPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[rgba(16,185,129,0.2)] hover:bg-[rgba(16,185,129,0.3)] text-emerald-400 border border-[rgba(16,185,129,0.4)] font-bold text-xs shadow-xs transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-100/80 dark:bg-emerald-500/20 hover:bg-[rgba(16,185,129,0.3)] text-emerald-400 border border-[rgba(16,185,129,0.4)] font-bold text-xs shadow-xs transition"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     WhatsApp
@@ -641,7 +641,7 @@ export default function PatientEnquiriesPage() {
 
               {/* Status Selector */}
               <div>
-                <label className="block text-xs font-bold text-white/60 uppercase tracking-wide mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-white/60 uppercase tracking-wide mb-1.5">
                   Update Follow-up Status
                 </label>
                 <div className="grid grid-cols-4 gap-2">
@@ -653,7 +653,7 @@ export default function PatientEnquiriesPage() {
                         className={`py-1.5 px-2 rounded-lg text-xs font-bold capitalize transition border ${
                           selectedEnquiry.status === st
                             ? 'bg-[#0D5C53] text-white border-[#0D5C53]'
-                            : 'bg-white/[0.04] text-white/50 border-white/[0.08] hover:text-white'
+                            : 'bg-slate-50/85 dark:bg-white/[0.04] text-slate-500 dark:text-white/50 border-slate-200/85 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white'
                         }`}
                       >
                         {st.replace('_', ' ')}
@@ -665,7 +665,7 @@ export default function PatientEnquiriesPage() {
 
               {/* Internal Staff Notes */}
               <div>
-                <label className="block text-xs font-bold text-white/60 uppercase tracking-wide mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-white/60 uppercase tracking-wide mb-1.5">
                   Internal Staff Notes &amp; Action Log
                 </label>
                 <textarea
@@ -673,7 +673,7 @@ export default function PatientEnquiriesPage() {
                   value={notesDraft}
                   onChange={(e) => setNotesDraft(e.target.value)}
                   placeholder="e.g. Called patient, suggested Dr. Ananya Sharma. Appointment scheduled for today 5:00 PM."
-                  className="w-full text-xs p-3 rounded-xl border border-white/10 bg-white/[0.04] text-white placeholder:text-white/30 focus:outline-none focus:border-[#0D5C53]"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/85 dark:bg-white/[0.04] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 dark:text-white/30 focus:outline-none focus:border-[#0D5C53]"
                 />
                 <div className="mt-2 flex justify-end">
                   <Button

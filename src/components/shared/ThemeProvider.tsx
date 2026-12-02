@@ -10,9 +10,9 @@ export function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
-      storageKey="knockmedic-admin-theme-dark-v1"
+      storageKey="knockmedic-admin-theme-light-v2"
       {...props}
     >
       {children}

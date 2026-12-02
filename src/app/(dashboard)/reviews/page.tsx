@@ -141,7 +141,7 @@ export default function ReviewsPage() {
             }`}
           />
         ))}
-        <span className="text-[11px] font-bold text-white/70 ml-1">
+        <span className="text-[11px] font-bold text-slate-700 dark:text-white/70 ml-1">
           {rating}.0
         </span>
       </div>
@@ -169,7 +169,7 @@ export default function ReviewsPage() {
       />
 
       {/* Notice Banner */}
-      <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white/70 flex items-start gap-2.5 text-xs">
+      <div className="p-3.5 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] text-slate-700 dark:text-white/70 flex items-start gap-2.5 text-xs">
         <Info className="h-4 w-4 shrink-0 text-[#0F77FF] mt-0.5" />
         <span>
           <strong>Moderation Note:</strong> Reviews are stored directly within provider profiles.
@@ -183,7 +183,7 @@ export default function ReviewsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Search Box */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 dark:text-white/40" />
               <Input
                 type="search"
                 placeholder="Search patient, provider or comment..."
@@ -198,14 +198,14 @@ export default function ReviewsPage() {
 
             {/* Rating Filter */}
             <div className="flex items-center gap-2">
-              <Star className="h-4 w-4 text-white/40 shrink-0" />
+              <Star className="h-4 w-4 text-slate-500 dark:text-white/40 shrink-0" />
               <select
                 value={ratingFilter}
                 onChange={(e) => {
                   setRatingFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
               >
                 <option value="all">All Rating Stars</option>
                 <option value="5">5 Stars (Excellent)</option>
@@ -218,14 +218,14 @@ export default function ReviewsPage() {
 
             {/* Target Type Filter */}
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-white/40 shrink-0" />
+              <Filter className="h-4 w-4 text-slate-500 dark:text-white/40 shrink-0" />
               <select
                 value={targetTypeFilter}
                 onChange={(e) => {
                   setTargetTypeFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-lg border border-white/10 bg-[#0D1117] text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
+                className="w-full h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1518] text-slate-900 dark:text-white px-3 text-xs focus:outline-none focus:border-[#0D5C53]"
               >
                 <option value="all">All Provider Types</option>
                 <option value="doctor">Doctors Only</option>
@@ -283,7 +283,7 @@ export default function ReviewsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white/[0.05] border-b border-white/[0.06] text-white/40 uppercase tracking-wider font-semibold">
+                <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="px-6 py-3.5">Reviewer Patient</th>
                     <th className="px-6 py-3.5">Target Provider</th>
@@ -293,23 +293,23 @@ export default function ReviewsPage() {
                     <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06] font-medium">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                   {reviews.map((rev) => (
                     <tr
                       key={rev._id}
-                      className="hover:bg-white/[0.04] transition-colors"
+                      className="hover:bg-slate-50/85 dark:bg-white/[0.04] transition-colors"
                     >
                       {/* Reviewer Patient */}
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-white flex items-center gap-1.5">
-                          <User className="h-3.5 w-3.5 text-white/40" />
+                        <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                          <User className="h-3.5 w-3.5 text-slate-500 dark:text-white/40" />
                           {rev.patientName || 'Anonymous Patient'}
                         </div>
                       </td>
 
                       {/* Target Provider */}
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-white flex items-center gap-1.5">
+                        <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                           {rev.targetType === 'doctor' ? (
                             <Stethoscope className="h-3.5 w-3.5 text-[#10B981]" />
                           ) : (
@@ -317,7 +317,7 @@ export default function ReviewsPage() {
                           )}
                           {rev.targetName}
                         </div>
-                        <div className="text-[11px] text-white/50 capitalize">
+                        <div className="text-[11px] text-slate-500 dark:text-white/50 capitalize">
                           {rev.specialization || rev.targetType}
                         </div>
                       </td>
@@ -329,7 +329,7 @@ export default function ReviewsPage() {
                       <td className="px-6 py-4 max-w-xs">
                         <p
                           onClick={() => handleOpenDetail(rev)}
-                          className="truncate text-white/80 hover:text-[#10B981] cursor-pointer"
+                          className="truncate text-slate-700 dark:text-white/80 hover:text-[#10B981] cursor-pointer"
                           title="Click to view full comment"
                         >
                           "{rev.comment || 'No written comment provided'}"
@@ -337,7 +337,7 @@ export default function ReviewsPage() {
                       </td>
 
                       {/* Date */}
-                      <td className="px-6 py-4 text-white/50">{formatDate(rev.createdAt)}</td>
+                      <td className="px-6 py-4 text-slate-500 dark:text-white/50">{formatDate(rev.createdAt)}</td>
 
                       {/* Actions */}
                       <td className="px-6 py-4 text-right">
@@ -382,8 +382,8 @@ export default function ReviewsPage() {
 
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between px-6 py-4 border-t border-white/[0.06] text-xs mt-4">
-              <span className="text-white/50">
+            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200/70 dark:border-white/[0.06] text-xs mt-4">
+              <span className="text-slate-500 dark:text-white/50">
                 Page {currentPage} of {totalPages}
               </span>
               <div className="flex items-center gap-2">
@@ -414,28 +414,28 @@ export default function ReviewsPage() {
       {/* View Full Comment Modal Dialog */}
       {isDetailOpen && selectedReview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-xs text-white animate-in zoom-in-95 duration-150 my-8">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white animate-in zoom-in-95 duration-150 my-8">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <MessageSquare className="h-4 w-4 text-[#10B981]" />
                 Review Feedback Detail
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsDetailOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white hover:bg-white/[0.06]">
+              <Button variant="ghost" size="sm" onClick={() => setIsDetailOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100/90 dark:bg-white/[0.06]">
                 ✕
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+            <div className="grid grid-cols-2 gap-4 p-3.5 rounded-xl bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08]">
               <div>
-                <span className="text-white/40 block text-[10px]">Reviewer Patient:</span>
-                <p className="font-semibold text-white">
+                <span className="text-slate-500 dark:text-white/40 block text-[10px]">Reviewer Patient:</span>
+                <p className="font-semibold text-slate-900 dark:text-white">
                   {selectedReview.patientName || 'Anonymous Patient'}
                 </p>
               </div>
 
               <div>
-                <span className="text-white/40 block text-[10px]">Target Provider:</span>
-                <p className="font-semibold text-white">
+                <span className="text-slate-500 dark:text-white/40 block text-[10px]">Target Provider:</span>
+                <p className="font-semibold text-slate-900 dark:text-white">
                   {selectedReview.targetName} ({selectedReview.targetType})
                 </p>
               </div>
@@ -443,18 +443,18 @@ export default function ReviewsPage() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-white/60 font-semibold">Rating Score:</span>
+                <span className="text-slate-600 dark:text-white/60 font-semibold">Rating Score:</span>
                 {renderStars(selectedReview.rating)}
               </div>
 
               <div className="pt-2">
-                <span className="text-white/60 font-semibold block mb-1">Full Comment Feedback:</span>
-                <div className="p-3.5 rounded-xl bg-white/[0.04] text-white/90 text-xs border border-white/[0.08] leading-relaxed font-sans">
+                <span className="text-slate-600 dark:text-white/60 font-semibold block mb-1">Full Comment Feedback:</span>
+                <div className="p-3.5 rounded-xl bg-slate-50/85 dark:bg-white/[0.04] text-white/90 text-xs border border-slate-200/85 dark:border-white/[0.08] leading-relaxed font-sans">
                   "{selectedReview.comment || 'No written text provided.'}"
                 </div>
               </div>
 
-              <div className="text-[10px] text-white/40 text-right pt-1">
+              <div className="text-[10px] text-slate-500 dark:text-white/40 text-right pt-1">
                 Submitted on: {formatDate(selectedReview.createdAt)}
               </div>
             </div>
@@ -471,32 +471,32 @@ export default function ReviewsPage() {
       {/* Delete Review Confirmation Modal Dialog */}
       {isDeleteOpen && selectedReview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="bg-[#0D1117] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#FF5A36] flex items-center gap-2">
                 <Trash2 className="h-4 w-4" />
                 Confirm Review Removal
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsDeleteOpen(false)} className="h-7 w-7 p-0 text-white/50 hover:text-white hover:bg-white/[0.06]">
+              <Button variant="ghost" size="sm" onClick={() => setIsDeleteOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100/90 dark:bg-white/[0.06]">
                 ✕
               </Button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
+            <div className="p-3.5 rounded-xl bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] space-y-1">
               <p className="font-semibold">Rating Recalculation Notice</p>
-              <p className="text-[11px] text-white/70">
+              <p className="text-[11px] text-slate-700 dark:text-white/70">
                 Deleting this {selectedReview.rating}-star review for <strong>{selectedReview.targetName}</strong> is permanent and will automatically trigger a recalculation of their aggregate public rating.
               </p>
             </div>
 
             {actionNotice && (
-              <div className="p-3 rounded-lg bg-[rgba(16,185,129,0.15)] border border-[rgba(16,185,129,0.3)] text-[#10B981] text-xs font-semibold">
+              <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-[rgba(16,185,129,0.3)] text-[#10B981] text-xs font-semibold">
                 {actionNotice}
               </div>
             )}
 
             {actionError && (
-              <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.1)] border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
+              <div className="p-3 rounded-lg bg-rose-50/90 dark:bg-rose-500/10 border border-[rgba(255,90,54,0.25)] text-[#FF5A36] text-xs">
                 {actionError}
               </div>
             )}
@@ -506,7 +506,7 @@ export default function ReviewsPage() {
                 <Button variant="outline" size="sm" onClick={() => setIsDeleteOpen(false)}>
                   Cancel
                 </Button>
-                <Button variant="destructive" size="sm" onClick={handleExecuteDelete} disabled={actionLoading} className="bg-[rgba(255,90,54,0.15)] text-[#FF5A36] border border-[rgba(255,90,54,0.3)] hover:bg-[rgba(255,90,54,0.25)]">
+                <Button variant="destructive" size="sm" onClick={handleExecuteDelete} disabled={actionLoading} className="bg-rose-50 dark:bg-rose-500/15 text-[#FF5A36] border border-[rgba(255,90,54,0.3)] hover:bg-[rgba(255,90,54,0.25)]">
                   {actionLoading ? 'Deleting...' : 'Confirm Permanent Removal'}
                 </Button>
               </div>

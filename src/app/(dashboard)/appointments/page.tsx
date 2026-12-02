@@ -309,7 +309,7 @@ export default function AppointmentsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[rgba(255,255,255,0.05)] border-b border-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.4)] uppercase tracking-wider text-xs font-semibold">
+                <thead className="bg-slate-50/90 dark:bg-white/[0.05] border-b border-slate-200/70 dark:border-white/[0.06] text-slate-500 dark:text-white/40 uppercase tracking-wider text-xs font-semibold">
                   <tr>
                     <th className="px-6 py-3.5">Patient Info</th>
                     <th className="px-6 py-3.5">Doctor & Specialty</th>
@@ -320,11 +320,11 @@ export default function AppointmentsPage() {
                     <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[rgba(255,255,255,0.06)] font-medium">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-medium">
                   {appointments.map((apt) => (
                     <tr
                       key={apt._id}
-                      className="bg-transparent hover:bg-[rgba(255,255,255,0.04)] transition-colors"
+                      className="bg-transparent hover:bg-slate-100/80 dark:bg-white/[0.04] transition-colors"
                     >
                       {/* Patient Info */}
                       <td className="px-6 py-4">
@@ -481,38 +481,38 @@ export default function AppointmentsPage() {
       {/* Appointment Details Modal Dialog */}
       {isDetailOpen && selectedAppointment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="bg-[#0D1117] border border-[rgba(255,255,255,0.12)] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-6 text-xs animate-in zoom-in-95 duration-150 my-8 text-white">
-            <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-4">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-6 text-xs animate-in zoom-in-95 duration-150 my-8 text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-4">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <CalendarCheck className="h-4 w-4 text-[#10B981]" />
                   Appointment Details
                 </h3>
-                <p className="text-[11px] text-[rgba(255,255,255,0.4)] font-mono mt-0.5">ID: {selectedAppointment._id}</p>
+                <p className="text-[11px] text-slate-500 dark:text-white/40 font-mono mt-0.5">ID: {selectedAppointment._id}</p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setIsDetailOpen(false)} className="h-7 w-7 p-0 text-[rgba(255,255,255,0.4)] hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsDetailOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             {/* Patient & Doctor Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3.5 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] space-y-2">
-                <div className="font-semibold text-white flex items-center gap-1.5 border-b pb-1 border-[rgba(255,255,255,0.08)]">
+              <div className="p-3.5 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-2">
+                <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 border-b pb-1 border-slate-200/85 dark:border-white/[0.08]">
                   <User className="h-3.5 w-3.5 text-[#10B981]" /> Patient Info
                 </div>
-                <p className="font-semibold text-white">{selectedAppointment.patient?.name || selectedAppointment.userId?.name}</p>
-                <p className="text-[rgba(255,255,255,0.5)]">Phone: {selectedAppointment.patient?.phone || selectedAppointment.userId?.phone || 'N/A'}</p>
-                <p className="text-[rgba(255,255,255,0.5)]">Age / Gender: {selectedAppointment.patient?.age || 'N/A'} yrs • {selectedAppointment.patient?.gender || 'N/A'}</p>
+                <p className="font-semibold text-slate-900 dark:text-white">{selectedAppointment.patient?.name || selectedAppointment.userId?.name}</p>
+                <p className="text-slate-500 dark:text-white/50">Phone: {selectedAppointment.patient?.phone || selectedAppointment.userId?.phone || 'N/A'}</p>
+                <p className="text-slate-500 dark:text-white/50">Age / Gender: {selectedAppointment.patient?.age || 'N/A'} yrs • {selectedAppointment.patient?.gender || 'N/A'}</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] space-y-2">
-                <div className="font-semibold text-white flex items-center gap-1.5 border-b pb-1 border-[rgba(255,255,255,0.08)]">
+              <div className="p-3.5 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.08] space-y-2">
+                <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 border-b pb-1 border-slate-200/85 dark:border-white/[0.08]">
                   <Stethoscope className="h-3.5 w-3.5 text-[#10B981]" /> Doctor Info
                 </div>
-                <p className="font-semibold text-white">{selectedAppointment.doctorName}</p>
-                <p className="text-[rgba(255,255,255,0.5)]">Specialization: {selectedAppointment.specialization}</p>
-                <p className="text-[rgba(255,255,255,0.5)]">Clinic: {selectedAppointment.clinicName || 'Private Practice'}</p>
+                <p className="font-semibold text-slate-900 dark:text-white">{selectedAppointment.doctorName}</p>
+                <p className="text-slate-500 dark:text-white/50">Specialization: {selectedAppointment.specialization}</p>
+                <p className="text-slate-500 dark:text-white/50">Clinic: {selectedAppointment.clinicName || 'Private Practice'}</p>
               </div>
             </div>
 
@@ -573,26 +573,26 @@ export default function AppointmentsPage() {
       {/* Reschedule Modal Dialog */}
       {isRescheduleOpen && selectedAppointment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-          <div className="bg-[#0D1117] border border-[rgba(255,255,255,0.12)] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-[#1A7A6F]" />
                 Reschedule Appointment
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsRescheduleOpen(false)} className="h-7 w-7 p-0 text-[rgba(255,255,255,0.4)] hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsRescheduleOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             {actionError && (
-              <div className="p-3 rounded-lg bg-[rgba(255,90,54,0.15)] border border-[rgba(255,90,54,0.3)] text-[#FF5A36] text-xs">
+              <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-500/15 border border-[rgba(255,90,54,0.3)] text-[#FF5A36] text-xs">
                 {actionError}
               </div>
             )}
 
             <form onSubmit={handleExecuteReschedule} className="space-y-4">
               <div>
-                <label className="block text-[rgba(255,255,255,0.6)] font-semibold mb-1">New Date (YYYY-MM-DD)</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">New Date (YYYY-MM-DD)</label>
                 <Input
                   type="date"
                   value={rescheduleDate}
@@ -603,7 +603,7 @@ export default function AppointmentsPage() {
               </div>
 
               <div>
-                <label className="block text-[rgba(255,255,255,0.6)] font-semibold mb-1">New Start Time (HH:MM e.g. 10:30)</label>
+                <label className="block text-slate-600 dark:text-white/60 font-semibold mb-1">New Start Time (HH:MM e.g. 10:30)</label>
                 <Input
                   type="text"
                   placeholder="10:30"
@@ -630,19 +630,19 @@ export default function AppointmentsPage() {
       {/* Cancel Modal Dialog */}
       {isCancelOpen && selectedAppointment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-          <div className="bg-[#0D1117] border border-[rgba(255,255,255,0.12)] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-white">
-            <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-3">
+          <div className="bg-white dark:bg-[#0E1518] border border-slate-200 dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-xs text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/85 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#FF5A36] flex items-center gap-2">
                 <XCircle className="h-4 w-4" />
                 Cancel Appointment
               </h3>
-              <Button variant="ghost" size="sm" onClick={() => setIsCancelOpen(false)} className="h-7 w-7 p-0 text-[rgba(255,255,255,0.4)] hover:text-white">
+              <Button variant="ghost" size="sm" onClick={() => setIsCancelOpen(false)} className="h-7 w-7 p-0 text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white">
                 ✕
               </Button>
             </div>
 
             {selectedAppointment.paymentStatus === 'paid' && (
-              <div className="p-3.5 rounded-xl bg-[rgba(245,158,11,0.15)] border border-[rgba(245,158,11,0.3)] text-[#F59E0B] flex items-start gap-2 text-xs">
+              <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-[rgba(245,158,11,0.3)] text-[#F59E0B] flex items-start gap-2 text-xs">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-[#F59E0B]" />
                 <span>
                   <strong>Refund Automation Notice:</strong> Payment gateway automated refund is not wired up yet.
