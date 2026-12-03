@@ -12,13 +12,10 @@ import {
   EyeOff,
   ArrowRight,
   ShieldCheck,
-  Activity,
-  CreditCard,
-  Sparkles,
-  CheckCircle2,
+  Radio,
+  Cpu,
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth/AuthContext';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
 
@@ -70,141 +67,139 @@ export default function AdminLoginPage() {
   const isBusy = isSubmitting || isLoading;
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center px-4 pt-16 pb-10 sm:py-10 bg-[#F4F7FA] dark:bg-[#070B0D] studio-grid-bg overflow-x-clip">
-      {/* Ambient Futuristic Soft Studio Glows */}
+    <div className="min-h-[100dvh] relative flex flex-col items-center justify-center px-4 pt-20 pb-10 sm:py-12 bg-gradient-to-br from-[#F2F8F6] via-[#F5F9FC] to-[#ECF4FA] dark:from-[#060A0C] dark:via-[#081012] dark:to-[#070B10] studio-grid-bg overflow-x-clip">
+      {/* Ambient Atmospheric Studio Lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-emerald-400/15 dark:bg-emerald-500/12 blur-[110px]"
+        className="pointer-events-none absolute top-[-14%] left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-gradient-to-r from-emerald-300/25 via-teal-200/20 to-sky-300/25 dark:from-emerald-500/12 dark:to-sky-500/12 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-[440px] h-[440px] rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-[110px]"
+        className="pointer-events-none absolute bottom-[-16%] right-[12%] w-[460px] h-[460px] rounded-full bg-sky-300/20 dark:bg-emerald-500/10 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-10%] left-[10%] w-[380px] h-[380px] rounded-full bg-emerald-300/15 dark:bg-cyan-500/10 blur-[120px]"
       />
 
-      {/* Top right theme utility */}
-      <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-2.5">
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 shadow-xs backdrop-blur-md">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300">
-            Command Mesh Online
-          </span>
-        </div>
-        <ThemeToggle />
+      {/* Precision Orbital Radar Geometry (Centered behind vault) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      >
+        <svg
+          className="w-[820px] h-[820px] max-w-none text-emerald-700/[0.08] dark:text-emerald-400/[0.08]"
+          viewBox="0 0 800 800"
+          fill="none"
+        >
+          <circle
+            cx="400"
+            cy="400"
+            r="340"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+          />
+          <circle
+            cx="400"
+            cy="400"
+            r="275"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <line x1="40" y1="400" x2="760" y2="400" stroke="currentColor" strokeWidth="0.75" />
+          <line x1="400" y1="40" x2="400" y2="760" stroke="currentColor" strokeWidth="0.75" />
+          <circle cx="400" cy="60" r="3" fill="#10B981" fillOpacity="0.45" />
+          <circle cx="740" cy="400" r="3" fill="#0EA5E9" fillOpacity="0.45" />
+          <circle cx="60" cy="400" r="3" fill="#0D5C53" fillOpacity="0.4" />
+        </svg>
       </div>
 
-      {/* Main Architectural Split / Elevated Container */}
-      <div className="relative z-10 w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white/85 dark:bg-[#0E1518]/90 backdrop-blur-2xl border border-slate-200/85 dark:border-white/10 shadow-[0_24px_64px_-18px_rgba(13,92,83,0.14)]">
-        {/* Left Futuristic Command Context Panel */}
-        <div className="lg:col-span-5 relative p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-[#EAF6F3] via-[#F2F9FA] to-[#E6F2FA] dark:from-[#0C1D1B] dark:via-[#0D1719] dark:to-[#0C1520] border-b lg:border-b-0 lg:border-r border-slate-200/75 dark:border-white/10">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-3">
-              {!logoError ? (
-                <Image
-                  src="/knockmedic_logo.png"
-                  alt="KnockMedic"
-                  width={184}
-                  height={44}
-                  priority
-                  onError={() => setLogoError(true)}
-                  className="h-10 w-auto object-contain"
-                />
-              ) : (
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0D5C53] to-[#10B981] flex items-center justify-center text-white font-bold">
-                    K
-                  </div>
-                  <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    KnockMedic
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-2.5 pt-2">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-white/10 border border-emerald-600/20 text-[#0D5C53] dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider shadow-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                Operations Studio
-              </div>
-              <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-                Unified Clinical & Cashfree Command
-              </h1>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Orchestrate live ambulance SOS dispatches, hospital & doctor verifications, and real-time Cashfree event payments from one luminous workspace.
-              </p>
-            </div>
-
-            <div className="space-y-3 pt-2">
-              {[
-                {
-                  icon: Activity,
-                  title: 'Real-Time Socket Telemetry',
-                  desc: 'Sub-second emergency queue & provider status updates',
-                  tint: 'text-[#0D5C53] bg-emerald-500/12 border-emerald-500/20',
-                },
-                {
-                  icon: CreditCard,
-                  title: 'Live Cashfree Event Ledger',
-                  desc: 'Verified registration payments, sync & reconciliation',
-                  tint: 'text-sky-700 dark:text-sky-300 bg-sky-500/12 border-sky-500/20',
-                },
-                {
-                  icon: ShieldCheck,
-                  title: 'Role-Gated JWT Architecture',
-                  desc: 'Audit-logged administrative privileges & controls',
-                  tint: 'text-emerald-700 dark:text-emerald-300 bg-teal-500/12 border-teal-500/20',
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-3 p-3 rounded-2xl bg-white/70 dark:bg-white/[0.04] border border-white dark:border-white/5 shadow-xs"
-                  >
-                    <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${item.tint}`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900 dark:text-white">
-                        {item.title}
-                      </p>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="pt-6 mt-6 border-t border-slate-300/50 dark:border-white/10 flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-400">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              Encrypted TLS Tunnel
-            </span>
-            <span className="font-mono text-slate-500 dark:text-slate-400">ARCH v2.4</span>
-          </div>
+      {/* Floating Detached Top HUD Island */}
+      <div className="fixed sm:absolute top-4 inset-x-4 sm:top-6 sm:inset-x-8 z-20 flex items-center justify-between max-w-6xl mx-auto pointer-events-none">
+        <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.05] ring-1 ring-slate-900/[0.06] dark:ring-white/10 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+          
+         
         </div>
 
-        {/* Right Authentication Form Panel */}
-        <div className="lg:col-span-7 p-8 sm:p-11 flex flex-col justify-center bg-white/95 dark:bg-[#0D1316]/95 relative">
-          <div className="max-w-md w-full mx-auto space-y-6">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0D5C53] dark:text-emerald-400">
-                Administrator Sign In
-              </span>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">
-                Access Control Panel
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Enter your authorized KnockMedic administrator credentials.
-              </p>
+        <div className="pointer-events-auto">
+          <ThemeToggle />
+        </div>
+      </div>
+
+      {/* Center Stage: Double-Bezel Machined Glass Hardware Vault */}
+      <main className="relative z-10 w-full max-w-[464px]">
+        {/* Architectural Corner Alignment Reticles */}
+        <span
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none absolute -top-2.5 -left-2.5 w-4 h-4 border-t-2 border-l-2 border-emerald-500/35 rounded-tl-md"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none absolute -top-2.5 -right-2.5 w-4 h-4 border-t-2 border-r-2 border-sky-500/35 rounded-tr-md"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none absolute -bottom-2.5 -left-2.5 w-4 h-4 border-b-2 border-l-2 border-sky-500/35 rounded-bl-md"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none absolute -bottom-2.5 -right-2.5 w-4 h-4 border-b-2 border-r-2 border-emerald-500/35 rounded-br-md"
+        />
+
+        {/* Outer Machined Bezel Shell */}
+        <div className="p-1.5 rounded-[2rem] bg-gradient-to-b from-white/95 via-emerald-50/60 to-sky-100/55 dark:from-white/[0.12] dark:via-white/[0.04] dark:to-emerald-500/[0.08] ring-1 ring-slate-900/[0.07] dark:ring-white/[0.12] shadow-[0_38px_90px_-24px_rgba(13,92,83,0.22),0_12px_32px_-12px_rgba(14,165,233,0.12)] backdrop-blur-2xl">
+          {/* Inner Luminous Ceramic Core */}
+          <div className="relative rounded-[calc(2rem-0.375rem)] overflow-hidden bg-white/96 dark:bg-[#0B1215]/95 shadow-[inset_0_1px_1px_rgba(255,255,255,1)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] px-7 py-8 sm:px-10 sm:py-10">
+            {/* Top Optical Specular Light Beam */}
+            <div
+              aria-hidden="true"
+              className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#0D5C53] via-[#10B981] to-[#0EA5E9]"
+            />
+
+            {/* Header Lockup */}
+            <div className="flex flex-col items-center text-center mb-8">
+              <div className="mb-5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-[1.02]">
+                {!logoError ? (
+                  <Image
+                    src="/knockmedic_logo.png"
+                    alt="KnockMedic"
+                    width={196}
+                    height={46}
+                    priority
+                    onError={() => setLogoError(true)}
+                    className="h-10 sm:h-11 w-auto object-contain dark:brightness-110"
+                  />
+                ) : (
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0D5C53] to-[#10B981] flex items-center justify-center text-white font-bold">
+                      K
+                    </div>
+                    <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                      KnockMedic
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/[0.08] dark:bg-emerald-500/15 ring-1 ring-emerald-600/15 dark:ring-emerald-400/20 text-[#0D5C53] dark:text-emerald-300 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] mb-3">
+                <Cpu className="w-3 h-3" />
+                Operations Command Gate
+              </div>
+
+              <h1 className="text-[26px] sm:text-[29px] font-extrabold tracking-[-0.03em] text-slate-900 dark:text-white leading-tight">
+                Welcome Back,{' '}
+                <span className="bg-gradient-to-r from-[#0D5C53] via-[#0F766E] to-[#0284C7] dark:from-emerald-300 dark:to-sky-300 bg-clip-text text-transparent">
+                  Operator
+                </span>
+              </h1>
+              
             </div>
 
             {displayError && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-medium"
+                className="mb-5 flex items-start gap-2.5 p-3.5 rounded-2xl bg-rose-50/95 dark:bg-rose-500/10 ring-1 ring-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-medium"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
                 <span className="leading-relaxed">{displayError}</span>
@@ -212,101 +207,117 @@ export default function AdminLoginPage() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              <div className="space-y-1.5">
+              {/* Email Field Well */}
+              <div className="space-y-2">
                 <label
                   htmlFor="admin-email"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300 pl-1"
                 >
-                  Admin Email Address
+                  Administrator Email
                 </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <Input
-                    id="admin-email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="admin@knockmedic.com"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (localError) setLocalError(null);
-                    }}
-                    disabled={isBusy}
-                    className="pl-10 h-11 rounded-xl bg-slate-50/80 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-white/[0.07] focus:border-[#0D5C53] focus:ring-4 focus:ring-emerald-500/10"
-                  />
+                <div className="relative group rounded-2xl p-[1px] bg-slate-200/80 dark:bg-white/10 focus-within:bg-gradient-to-r focus-within:from-[#0D5C53] focus-within:via-[#10B981] focus-within:to-[#0EA5E9] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] focus-within:shadow-[0_0_0_4px_rgba(16,185,129,0.1)]">
+                  <div className="relative rounded-[15px] bg-slate-50/90 group-focus-within:bg-white dark:bg-[#111A1E] dark:group-focus-within:bg-[#131F24] transition-colors">
+                    <Mail className="w-4 h-4 text-slate-400 group-focus-within:text-[#0D5C53] dark:group-focus-within:text-emerald-400 transition-colors absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Input
+                      id="admin-email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="admin@knockmedic.com"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (localError) setLocalError(null);
+                      }}
+                      disabled={isBusy}
+                      className="pl-11 h-12 rounded-[15px] border-0 bg-transparent shadow-none text-[14px] font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
+              {/* Password Field Well */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 px-1">
                   <label
                     htmlFor="admin-password"
-                    className="block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                    className="block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300"
                   >
-                    Password
+                    Access Passkey
                   </label>
                   {capsLockOn && (
-                    <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 px-2 py-0.5 rounded-full">
-                      Caps Lock is ON
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 ring-1 ring-amber-500/30 px-2 py-0.5 rounded-full">
+                      Caps Lock On
                     </span>
                   )}
                 </div>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <Input
-                    id="admin-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    placeholder="Enter administrator password"
-                    value={password}
-                    onKeyUp={handlePasswordKeyEvent}
-                    onKeyDown={handlePasswordKeyEvent}
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      if (localError) setLocalError(null);
-                    }}
-                    disabled={isBusy}
-                    className="pl-10 pr-11 h-11 rounded-xl bg-slate-50/80 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-white/[0.07] focus:border-[#0D5C53] focus:ring-4 focus:ring-emerald-500/10"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
+                <div className="relative group rounded-2xl p-[1px] bg-slate-200/80 dark:bg-white/10 focus-within:bg-gradient-to-r focus-within:from-[#0D5C53] focus-within:via-[#10B981] focus-within:to-[#0EA5E9] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] focus-within:shadow-[0_0_0_4px_rgba(16,185,129,0.1)]">
+                  <div className="relative rounded-[15px] bg-slate-50/90 group-focus-within:bg-white dark:bg-[#111A1E] dark:group-focus-within:bg-[#131F24] transition-colors">
+                    <Lock className="w-4 h-4 text-slate-400 group-focus-within:text-[#0D5C53] dark:group-focus-within:text-emerald-400 transition-colors absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Input
+                      id="admin-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      placeholder="Enter your password"
+                      value={password}
+                      onKeyUp={handlePasswordKeyEvent}
+                      onKeyDown={handlePasswordKeyEvent}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        if (localError) setLocalError(null);
+                      }}
+                      disabled={isBusy}
+                      className="pl-11 pr-12 h-12 rounded-[15px] border-0 bg-transparent shadow-none text-[14px] font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <Button
-                type="submit"
-                disabled={isBusy}
-                className="w-full h-11 rounded-xl bg-gradient-to-r from-[#0D5C53] via-[#0F766E] to-[#10B981] hover:from-[#0A4A42] hover:to-[#059669] text-white font-semibold shadow-lg shadow-emerald-900/15 transition-all cursor-pointer disabled:opacity-60"
-              >
-                {isBusy ? (
-                  <span className="inline-flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Authenticating Session...
+              {/* Signature Kinetic Button-in-Button CTA */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={isBusy}
+                  className="group relative w-full h-[54px] rounded-full p-1.5 pl-6 bg-gradient-to-r from-[#094740] via-[#0D5C53] to-[#10B981] hover:from-[#073A34] hover:via-[#0B4F47] hover:to-[#059669] text-white font-bold text-sm tracking-tight shadow-[0_18px_38px_-12px_rgba(13,92,83,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] hover:shadow-[0_22px_44px_-12px_rgba(13,92,83,0.55),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-between cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    {isBusy ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Authenticating Session...
+                      </>
+                    ) : (
+                      <span>Enter Command Studio</span>
+                    )}
                   </span>
-                ) : (
-                  <span className="inline-flex items-center gap-2">
-                    Enter Command Studio
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                )}
-              </Button>
-            </form>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Restricted to verified system administrators</span>
-              <span className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-                JWT • ROLE:ADMIN
-              </span>
-            </div>
+                  <span className="w-10 h-10 rounded-full bg-white/18 ring-1 ring-white/25 backdrop-blur-md flex items-center justify-center shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 group-hover:translate-x-0.5">
+                    {isBusy ? (
+                      <Radio className="w-4 h-4 animate-pulse" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    )}
+                  </span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-      </div>
+
+        {/* Bottom Floating Telemetry Strip */}
+        
+      </main>
     </div>
   );
 }
