@@ -11,7 +11,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  ShieldCheck,
   Radio,
   Cpu,
 } from 'lucide-react';
@@ -116,16 +115,7 @@ export default function AdminLoginPage() {
       </div>
 
       {/* Floating Detached Top HUD Island */}
-      <div className="fixed sm:absolute top-4 inset-x-4 sm:top-6 sm:inset-x-8 z-20 flex items-center justify-between max-w-6xl mx-auto pointer-events-none">
-        <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.05] ring-1 ring-slate-900/[0.06] dark:ring-white/10 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.08)] backdrop-blur-xl">
-          
-         
-        </div>
-
-        <div className="pointer-events-auto">
-          <ThemeToggle />
-        </div>
-      </div>
+      
 
       {/* Center Stage: Double-Bezel Machined Glass Hardware Vault */}
       <main className="relative z-10 w-full max-w-[464px]">
@@ -193,7 +183,9 @@ export default function AdminLoginPage() {
                   Operator
                 </span>
               </h1>
-              
+              <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed max-w-[300px]">
+                Authenticate to orchestrate SOS dispatch, Cashfree events, and clinical ops.
+              </p>
             </div>
 
             {displayError && (
@@ -314,9 +306,6 @@ export default function AdminLoginPage() {
             </form>
           </div>
         </div>
-
-        {/* Bottom Floating Telemetry Strip */}
-        
       </main>
     </div>
   );
